@@ -414,12 +414,23 @@ function buildCard(feature, today, markers) {
   body.append(buildMetaList(p));
 
   if (Array.isArray(p.extra_urls) && p.extra_urls.length) {
-    const validExtras = p.extra_urls.map(safeUrl).filter(Boolean);
-    if (validExtras.length) {
+    const primaryHost = safeUrl(p.url)?.hostname.replace(/^www\./, '') || '';
+    const seenHosts = new Set([primaryHost]);
+    const uniqueExtras = [];
+    for (const raw of p.extra_urls) {
+      const parsed = safeUrl(raw);
+      if (!parsed) continue;
+      const host = parsed.hostname.replace(/^www\./, '');
+      if (['dev.events', 'agenda-tech.com'].includes(host) || seenHosts.has(host)) continue;
+      seenHosts.add(host);
+      uniqueExtras.push([parsed.href, host]);
+      if (uniqueExtras.length >= 2) break;
+    }
+    if (uniqueExtras.length) {
       const extraLine = element('p', 'Voir aussi : ', 'extra-links');
-      validExtras.slice(0, 2).forEach((parsed, index) => {
+      uniqueExtras.forEach(([href, label], index) => {
         if (index > 0) extraLine.append(' · ');
-        extraLine.append(link(parsed.href, parsed.hostname.replace(/^www\./, '')));
+        extraLine.append(link(href, label));
       });
       body.append(extraLine);
     }
@@ -534,7 +545,11 @@ function render(announce = false) {
   } else {
     const grouped = Object.groupBy(
       selected,
-      f => (f.properties.start_date ? f.properties.start_date.slice(0, 7) : 'communities'),
+      f => {
+        const start = f.properties.start_date;
+        if (!start) return 'communities';
+        return (start < today ? today : start).slice(0, 7);
+      },
     );
     const groupKeys = Object.keys(grouped).toSorted((a, b) => {
       if (a === 'communities') return 1;

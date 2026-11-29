@@ -1,46 +1,10 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated_at": "2026-11-29T08:02:28.678542+00:00",
-    "total": 330
+    "generated_at": "2026-11-29T08:11:39.180393+00:00",
+    "total": 331
   },
   "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -1.68365,
-          48.1109
-        ]
-      },
-      "properties": {
-        "name": "Agile Rennes 2026",
-        "url": "https://www.agilerennes.org/",
-        "extra_urls": [
-          "https://www.billetweb.fr/adhesion-agile-rennes-2026",
-          "https://www.billetweb.fr/open-forum-agile-rennes-2026",
-          "https://dev.events/conferences/agile-rennes-647qwaj7"
-        ],
-        "start_date": "2026-01-07",
-        "end_date": "2026-12-30",
-        "city": "Rennes",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte",
-          "dev.events",
-          "developers.events"
-        ],
-        "topics": [
-          "produit",
-          "dev"
-        ],
-        "cfp_url": null,
-        "cfp_end_date": null
-      }
-    },
     {
       "type": "Feature",
       "geometry": {
@@ -2666,6 +2630,37 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -0.58788,
+          44.85194
+        ]
+      },
+      "properties": {
+        "name": "Session d’information : Intégrez la Data, le Code et l’IA dans votre métier",
+        "url": "https://www.meetup.com/le-wagon-bordeaux-coding-station-bootcamp/events/317100916/",
+        "extra_urls": [],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Bordeaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           7.25531,
           43.71273
         ]
@@ -2849,6 +2844,39 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -1.68365,
+          48.1109
+        ]
+      },
+      "properties": {
+        "name": "Agile Rennes",
+        "url": "https://www.billetweb.fr/open-forum-agile-rennes-2026",
+        "extra_urls": [
+          "https://dev.events/conferences/agile-rennes-647qwaj7"
+        ],
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-04",
+        "city": "Rennes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "dev.events",
+          "developers.events"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           5.40117,
           43.3099
         ]
@@ -2967,6 +2995,37 @@
           "cloud",
           "dev",
           "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.68365,
+          48.1109
+        ]
+      },
+      "properties": {
+        "name": "Open Forum Agile Rennes 2026",
+        "url": "https://www.billetweb.fr/open-forum-agile-rennes-2026",
+        "extra_urls": [
+          "https://www.agilerennes.org/"
+        ],
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-04",
+        "city": "Rennes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "produit"
         ],
         "cfp_url": null,
         "cfp_end_date": null
@@ -3366,36 +3425,6 @@
           "dev.events"
         ],
         "topics": [],
-        "cfp_url": null,
-        "cfp_end_date": null
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.58788,
-          44.85194
-        ]
-      },
-      "properties": {
-        "name": "Ce que la tech change au fundraising, et ce qu’elle ne remplacera jamais",
-        "url": "https://www.meetup.com/le-wagon-bordeaux-coding-station-bootcamp/events/317394054/",
-        "extra_urls": [],
-        "start_date": "2026-12-08",
-        "end_date": "2026-12-08",
-        "city": "Bordeaux",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "meetup"
-        ],
-        "topics": [
-          "ia",
-          "data"
-        ],
         "cfp_url": null,
         "cfp_end_date": null
       }

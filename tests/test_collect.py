@@ -66,6 +66,20 @@ class CollectTestCase(unittest.TestCase):
         )
         self.assertIsNone(foreign)
 
+        annual_membership = collect.parse_schema(
+            {
+                "@type": "Event",
+                "name": "Adhésion Agile Rennes 2099",
+                "startDate": "2099-01-07",
+                "endDate": "2099-12-30",
+                "url": "https://www.billetweb.fr/adhesion-agile-rennes-2099",
+                "location": {"@type": "Place", "address": {"addressLocality": "Rennes", "addressCountry": "FR"}},
+            },
+            "https://www.agilerennes.org/",
+            collect.AFUP,
+        )
+        self.assertIsNone(annual_membership)
+
     def test_meetup_filters_non_tech_and_english_in_multilingual_cities(self):
         future = "2099-06-15"
         non_tech = collect.parse_schema(

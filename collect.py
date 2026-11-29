@@ -145,6 +145,8 @@ TLD_COUNTRIES = {
 }
 ONLINE = {"online", "en ligne", "virtual", "remote", "distanciel"}
 ONLINE_TITLE = re.compile(r"(?:\[\s*(?:visio|en ligne|online|distanciel|remote|webinaire|webinar)\s*\]|\b(?:en ligne|en visio|visio|webinaire)\b)", re.I)
+NON_EVENT_RE = re.compile(r"\b(?:adh[eé]sion\w*|cotisation\w*|boutique)\b", re.I)
+MAX_EVENT_DAYS = 14
 AGENDA = re.compile(r"\b(?:agenda|calendrier|calendar|event(?:s)?|evenement(?:s)?|meetup(?:s)?|conference(?:s)?|prochain(?:e|es|s)?)\b")
 NATIONAL_HINT = re.compile(r"\b(?:france|francophone|francophonie|national\w*)\b", re.I)
 
@@ -405,9 +407,13 @@ def parse_schema(node, base, source, city="", code="", *, tech_and_french=False,
     end = date(node.get("endDate")) or start
     if not title or not start or end < TODAY or string(node.get("eventStatus")).endswith(("EventCancelled", "EventPostponed")):
         return None
+    if (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days > MAX_EVENT_DAYS:
+        return None
     if not online and country_str and not code:
         return None
     url = url_for(node.get("url") or node.get("@id"), base) or base
+    if NON_EVENT_RE.search(f"{title} {url}"):
+        return None
     if require_tech and not TECH.search(f"{text} {url}"):
         return None
     if tech_and_french and not (TECH.search(text) and french(text, language)):
@@ -457,6 +463,8 @@ def developers(client):
         title = string(item.get("name"))
         dates = sorted(day for value in item.get("date", []) or [] if (day := date(value)))
         if not title or not dates or dates[-1] < TODAY:
+            continue
+        if (dt.date.fromisoformat(dates[-1]) - dt.date.fromisoformat(dates[0])).days > MAX_EVENT_DAYS:
             continue
         city = string(item.get("city"))
         country = norm(string(item.get("country")))
