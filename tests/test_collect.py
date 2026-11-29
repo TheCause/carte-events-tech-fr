@@ -322,6 +322,82 @@ class CollectTestCase(unittest.TestCase):
         self.assertIn("alafrench", sample[0].sources)
         self.assertNotIn("alafrench", sample[1].sources)
 
+    def test_agendadulibre_agendatech_cfp_outremer_and_topics(self):
+        adl_payload = [
+            {
+                "id": 101,
+                "title": "Install Party Linux & Atelier Python",
+                "description": "<p>Découverte des logiciels libres et programmation Python.</p>",
+                "start_time": "2099-03-15T10:00:00.000Z",
+                "end_time": "2099-03-15T18:00:00.000Z",
+                "city": "Saint-Denis",
+                "region": "La Réunion",
+                "url": "https://lug-reunion.example.org/",
+                "latitude": -20.8823,
+                "longitude": 55.4504,
+                "tags": "linux logiciels-libres python",
+            },
+            {
+                "id": 102,
+                "title": "Atelier couture solidaire",
+                "description": "<p>Atelier créatif</p>",
+                "start_time": "2099-03-16T10:00:00.000Z",
+                "end_time": "2099-03-16T18:00:00.000Z",
+                "city": "Lyon",
+                "region": "Auvergne-Rhône-Alpes",
+                "tags": "atelier couture",
+            },
+        ]
+        at_index = '<html><body><a href="/events/cyber-conf-2099">Voir</a></body></html>'
+        at_detail = """
+        <html><head><script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"Event","name":"Cyber Conf Reims 2099",
+         "description":"Conférence cybersécurité et cloud souverain.",
+         "startDate":"2099-04-10","endDate":"2099-04-11",
+         "location":{"@type":"Place","address":{"addressLocality":"Reims","addressCountry":"FR"}},
+         "organizer":{"@type":"Organization","name":"CyberReims","url":"https://cyberreims.example.fr/"}}
+        </script></head></html>
+        """
+        cfps_payload = [
+            {
+                "link": "https://conference-hall.io/cyber-reims-2099",
+                "untilDate": 4079558400000,  # 2099-04-02
+                "conf": {
+                    "name": "Cyber Conf Reims 2099",
+                    "date": [4080249600000],
+                    "hyperlink": "https://cyberreims.example.fr/",
+                },
+            }
+        ]
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            url = str(request.url)
+            if url == "https://www.agendadulibre.org/events.json":
+                return httpx.Response(200, json=adl_payload)
+            if url == "https://www.agenda-tech.com/agenda":
+                return httpx.Response(200, text=at_index)
+            if url == "https://www.agenda-tech.com/events/cyber-conf-2099":
+                return httpx.Response(200, text=at_detail)
+            if url == "https://developers.events/all-cfps.json":
+                return httpx.Response(200, json=cfps_payload)
+            raise AssertionError(f"Unexpected request: {url}")
+
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            adl_events = list(collect.agendadulibre(client))
+            self.assertEqual(len(adl_events), 1)
+            self.assertEqual(adl_events[0].code, "RE")
+            self.assertEqual(adl_events[0].coords, (-20.8823, 55.4504))
+            self.assertIn("oss", adl_events[0].topics)
+            self.assertIn("dev", adl_events[0].topics)
+
+            at_events = list(collect.agendatech(client))
+            self.assertEqual(len(at_events), 1)
+            self.assertEqual(at_events[0].city, "Reims")
+            self.assertIn("cyber", at_events[0].topics)
+            collect.enrich_cfps(client, at_events)
+            self.assertEqual(at_events[0].cfp_url, "https://conference-hall.io/cyber-reims-2099")
+            self.assertIsNotNone(at_events[0].cfp_end)
+
 
 if __name__ == "__main__":
     unittest.main()

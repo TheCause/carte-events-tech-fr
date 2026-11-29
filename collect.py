@@ -25,6 +25,7 @@ from rapidfuzz import fuzz
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "public/events.geojson"
 AFUP = "afup_lettre_ouverte"
+ALAFRENCH = "alafrench"
 TODAY = dt.datetime.now(dt.timezone.utc).date().isoformat()
 DetectorFactory.seed = 0
 
@@ -36,8 +37,17 @@ COUNTRIES = {
         "Dijon|Metz|Nancy|Pau|Poitiers|Angers|Orléans|Annecy|Avignon|Reims|Limoges|Niort|"
         "La Rochelle|Vannes|Lorient|Quimper|Saint-Étienne|Chambéry|Valence|Besançon|Mulhouse|"
         "Amiens|Le Mans|Le Havre|Nîmes|Perpignan|Toulon|Bayonne|Biarritz|Bidart|Laval|Blois|"
-        "Bourges|Troyes|Arras|Valenciennes|Roubaix|Villeurbanne|Nanterre|Puteaux|Courbevoie|Châtillon|Balma|Échirolles",
+        "Bourges|Troyes|Arras|Valenciennes|Roubaix|Villeurbanne|Nanterre|Puteaux|Courbevoie|"
+        "Villejuif|Saint-Ouen|Issy-les-Moulineaux|Boulogne-Billancourt|Saint-Denis|Montreuil|"
+        "Levallois-Perret|Massy|Palaiseau|Châtillon|Balma|Échirolles",
     ),
+    "GP": ("Guadeloupe", "Pointe-à-Pitre|Baie-Mahault|Les Abymes|Basse-Terre"),
+    "MQ": ("Martinique", "Fort-de-France|Le Lamentin|Schoelcher"),
+    "GF": ("Guyane", "Cayenne|Kourou"),
+    "RE": ("La Réunion", "Saint-Denis de La Réunion|Saint-Pierre de La Réunion|Saint-Paul de La Réunion|Le Tampon"),
+    "YT": ("Mayotte", "Mamoudzou"),
+    "NC": ("Nouvelle-Calédonie", "Nouméa"),
+    "PF": ("Polynésie française", "Papeete"),
     "BE": ("Belgique", "Bruxelles|Liège|Namur|Louvain-la-Neuve|Mons|Charleroi"),
     "CH": ("Suisse", "Genève|Lausanne|Neuchâtel|Fribourg|Sion|Yverdon-les-Bains"),
     "LU": ("Luxembourg", "Luxembourg|Esch-sur-Alzette|Mondorf-les-Bains"),
@@ -56,10 +66,36 @@ TECH = re.compile(
     r"symfony|laravel|drupal|wordpress|prestashop|magento|sylius|odoo|javascript|typescript|"
     r"react|vue|svelte|angular|node|java|kotlin|golang|swift|ios|android|flutter|mobile|"
     r"cyber\w*|infosec|s[eé]curit[eé]|pentest|hacking|agile|scrum|craft\w*|api|kubernetes|"
-    r"docker|serverless|aws|azure|gcp|snowflake|dbt|airflow|web|ux|ui|a11y|accessibilit[eé]|"
+    r"docker|proxmox|serverless|aws|azure|gcp|snowflake|dbt|airflow|web|ux|ui|a11y|accessibilit[eé]|"
     r"produit|product|qa|test\w*|hackathon|afup|devfest|gdg|jug|mug|postgres\w*|mysql|sql|"
-    r"iot|embarqu[eé]|embedded|[eé]lectronique|electronics|hardware|xr|vr)\b",
+    r"iot|embarqu[eé]|embedded|[eé]lectronique|electronics|hardware|xr|vr|dsi|cto|ciso)\b",
     re.I,
+)
+
+ADL_TECH = re.compile(
+    r"\b(?:conf[eé]rence\w*|salon|forum|jdll|rpll|alposs|capitole[- ]du[- ]libre|"
+    r"hackathon|sprint|coding|programmation|python|rust|php|java|javascript|typescript|"
+    r"git|docker|kubernetes|proxmox|nixos|bsd|openbsd|freebsd|postgresql|mysql|sql|"
+    r"ia|llm|cyber\w*|cryptoparty|openstreetmap|mapathon|auto[- ]?h[eé]berg\w*|yunohost|"
+    r"kernel|embarqu[eé]|arduino|raspberry|godot)\b",
+    re.I,
+)
+ADL_EXCLUDE = re.compile(
+    r"\b(?:permanence\w*|adieu[- ]windows|repair[- ]?caf[eé]|reconditionnement|"
+    r"libre[- ][aà][- ]vous|[eé]mission[- ]radio|initiation|d[eé]butant\w*|seniors?|"
+    r"entraide|accompagnement|couture|tricot|jardin\w*|cuisine|d[eé]mailnagement)\b",
+    re.I,
+)
+
+TOPIC_RULES = (
+    ("ia", re.compile(r"\b(?:ia|ai|genai|gen[- ]ai|llm\w*|rag|agent\w*|machine[- ]learning|deep[- ]learning|mistral|claude|openai|openllm|inf[eé]rence)\b", re.I)),
+    ("cyber", re.compile(r"\b(?:cyber\w*|s[eé]curit[eé]|security|infosec|pentest\w*|hacking|ctf|sstic|cesin|post[- ]quantique|r[eé]silience|zero[- ]trust)\b", re.I)),
+    ("cloud", re.compile(r"\b(?:cloud|devops|kubernetes|k8s|kcd|docker|serverless|aws|azure|gcp|ovh\w*|proxmox|sre|platform[- ]engineering|observability|finops|infra\w*)\b", re.I)),
+    ("data", re.compile(r"\b(?:data|sql|postgres\w*|mysql|mongodb|clickhouse|snowflake|dbt|airflow|analytics|big[- ]data|semweb|graphe\w*)\b", re.I)),
+    ("oss", re.compile(r"\b(?:open[- ]?source|logiciels?[- ]libres?|foss\w*|fosdem|alposs|rpll|linux|gnu|debian|ubuntu|openstreetmap|osm|wikimedia|drupal|wordpress|typo3|ow2\w*|commons)\b", re.I)),
+    ("greentech", re.compile(r"\b(?:green[- ]?io|green[- ]?it|greentech|sobri[eé]t[eé]|[eé]co[- ]?conception|num[eé]rique[- ]responsable|climat|sustainab\w*)\b", re.I)),
+    ("produit", re.compile(r"\b(?:agile|scrum|produit|product|ux|ui|design\w*|a11y|accessibilit[eé]|dsi|cto|leaddev)\b", re.I)),
+    ("dev", re.compile(r"\b(?:dev\w*|code\w*|coding|software|craft\w*|programmation|python|php|symfony|laravel|rust|java|kotlin|javascript|typescript|react|vue|angular|swift|ios|android|flutter|mobile|api\w*|qa|test\w*|jug|gdg|afup|afpy|confoo)\b", re.I)),
 )
 
 
@@ -73,8 +109,8 @@ CITY_ALIASES = {
     "geneva": CITIES["geneve"],
     "sophia antipolis": CITIES["valbonne"],
     "sophia-antipolis": CITIES["valbonne"],
-    "la defense": CITIES["nanterre"],
-    "paris la defense": CITIES["nanterre"],
+    "la defense": CITIES["puteaux"],
+    "paris la defense": CITIES["puteaux"],
     "loire valley": CITIES["blois"],
 }
 CITIES.update(CITY_ALIASES)
@@ -83,6 +119,7 @@ METRO_AREAS = {
     "nanterre": "paris", "chatillon": "paris", "issy-les-moulineaux": "paris",
     "boulogne-billancourt": "paris", "saint-denis": "paris", "montreuil": "paris",
     "courbevoie": "paris", "puteaux": "paris", "levallois-perret": "paris",
+    "villejuif": "paris", "saint-ouen": "paris", "massy": "paris", "palaiseau": "paris",
     "villeurbanne": "lyon",
     "roubaix": "lille", "villeneuve-d'ascq": "lille", "marcq-en-baroeul": "lille",
     "balma": "toulouse", "labege": "toulouse", "blagnac": "toulouse",
@@ -94,34 +131,39 @@ METRO_AREAS = {
 }
 
 CITY_PATTERN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r")(?!\w)")
+POSTAL_CITY_PATTERN = re.compile(r"\b\d{5}\s+(" + "|".join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r")(?!\w)")
 COUNTRY_CODES = {norm(name): code for code, (name, _) in COUNTRIES.items()}
 COUNTRY_CODES.update({norm(code): code for code in COUNTRIES})
 COUNTRY_CODES.update({
     "cote d'ivoire": "CI", "ivory coast": "CI", "belgium": "BE", "switzerland": "CH",
     "morocco": "MA", "tunisia": "TN", "senegal": "SN", "cameroon": "CM",
+    "reunion": "RE", "ile de la reunion": "RE", "new caledonia": "NC", "french polynesia": "PF", "french guiana": "GF",
 })
-TLD_COUNTRIES = {"fr": "FR", "be": "BE", "ch": "CH", "lu": "LU", "ca": "CA", "sn": "SN", "ci": "CI", "ma": "MA", "tn": "TN", "cm": "CM", "mg": "MG"}
+TLD_COUNTRIES = {
+    "fr": "FR", "re": "RE", "gp": "GP", "mq": "MQ", "gf": "GF", "yt": "YT", "nc": "NC", "pf": "PF",
+    "be": "BE", "ch": "CH", "lu": "LU", "ca": "CA", "sn": "SN", "ci": "CI", "ma": "MA", "tn": "TN", "cm": "CM", "mg": "MG",
+}
 ONLINE = {"online", "en ligne", "virtual", "remote", "distanciel"}
-ONLINE_TITLE = re.compile(r"(?:\[\s*(?:visio|en ligne|online|distanciel|remote|webinaire|webinar)\s*\]|\b(?:en visio|webinaire)\b)", re.I)
+ONLINE_TITLE = re.compile(r"(?:\[\s*(?:visio|en ligne|online|distanciel|remote|webinaire|webinar)\s*\]|\b(?:en ligne|en visio|visio|webinaire)\b)", re.I)
 AGENDA = re.compile(r"\b(?:agenda|calendrier|calendar|event(?:s)?|evenement(?:s)?|meetup(?:s)?|conference(?:s)?|prochain(?:e|es|s)?)\b")
 NATIONAL_HINT = re.compile(r"\b(?:france|francophone|francophonie|national\w*)\b", re.I)
 
-AGGREGATOR_HOSTS = {"dev.events", "developers.events"}
+AGGREGATOR_HOSTS = {"dev.events", "developers.events", "agenda-tech.com"}
 SHARED_HOSTS = AGGREGATOR_HOSTS | {
     "meetup.com", "luma.com", "lu.ma", "eventbrite.fr", "eventbrite.com", "billetweb.fr",
     "helloasso.com", "gdg.community.dev", "sessionize.com", "pretalx.com", "kommunity.com",
-    "mobilizon.fr", "joinfost.io",
+    "mobilizon.fr", "joinfost.io", "agendadulibre.org",
 }
-ALAFRENCH = "alafrench"
+
 ALAFRENCH_RE = re.compile(r"\b(?:a[- ]la[- ]french(?!\s*(?:tech|touch|guinguette))|alafrench)\b")
 MONTH_NUMBERS = {
-    "janvier": 1, "january": 1, "jan": 1,
-    "fevrier": 2, "february": 2, "feb": 2, "fev": 2,
+    "janvier": 1, "january": 1, "jan": 1, "janv": 1,
+    "fevrier": 2, "february": 2, "feb": 2, "fev": 2, "fevr": 2,
     "mars": 3, "march": 3, "mar": 3,
     "avril": 4, "april": 4, "apr": 4, "avr": 4,
     "mai": 5, "may": 5,
     "juin": 6, "june": 6, "jun": 6,
-    "juillet": 7, "july": 7, "jul": 7,
+    "juillet": 7, "july": 7, "jul": 7, "juil": 7,
     "aout": 8, "august": 8, "aug": 8,
     "septembre": 9, "september": 9, "sep": 9, "sept": 9,
     "octobre": 10, "october": 10, "oct": 10,
@@ -135,8 +177,8 @@ HUMAN_MONTH_RE = re.compile(
 )
 HUMAN_NUMERIC_DATE_RE = re.compile(r"\b(\d{2})[./](\d{2})[./](20\d{2})\b")
 EVENT_PLATFORM_RE = re.compile(
-    r"^https?://(?:portal\.joinfost\.io/event/|luma\.com/|lu\.ma/|(?:www\.)?meetup\.com/|"
-    r"(?:www\.)?billetweb\.fr/|(?:www\.)?eventbrite\.[a-z.]+/|(?:www\.)?helloasso\.com/)",
+    r"^https?://(?:portal\.joinfost\.io/event/|luma\.com/|lu\.ma/|(?:www\.)?meetup\.com/[^/]+/events/|"
+    r"(?:www\.)?billetweb\.fr/|(?:www\.)?eventbrite\.[a-z.]+/)",
     re.I,
 )
 
@@ -152,10 +194,19 @@ class Event:
     online: bool = False
     sources: list[str] = field(default_factory=list)
     extra_urls: list[str] = field(default_factory=list)
+    cfp_url: str = ""
+    cfp_end: str | None = None
+    coords: tuple[float, float] | None = None
+    topics: list[str] = field(default_factory=list)
 
 
 def string(value):
     return value.strip() if isinstance(value, str) else ""
+
+
+def infer_topics(text):
+    matched = [slug for slug, pattern in TOPIC_RULES if pattern.search(text)]
+    return matched[:3]
 
 
 def french(text, language=""):
@@ -187,6 +238,13 @@ def dedicated_host(url):
     host = host_of(url)
     if not host or any(host == domain or host.endswith("." + domain) for domain in SHARED_HOSTS):
         return ""
+    return host
+
+
+def root_domain(host):
+    parts = host.split(".")
+    if len(parts) >= 2 and parts[-2] not in {"co", "com", "org", "asso", "gouv"}:
+        return ".".join(parts[-2:])
     return host
 
 
@@ -248,6 +306,36 @@ def date(value):
         return None
 
 
+def parse_human_dates(text):
+    normalized = norm(text)
+    for match in HUMAN_MONTH_RE.finditer(normalized):
+        day1, day2, month_name, year = match.groups()
+        month = MONTH_NUMBERS[month_name]
+        try:
+            start = dt.date(int(year), month, int(day1)).isoformat()
+            end = dt.date(int(year), month, int(day2 or day1)).isoformat()
+            if start <= end and end >= TODAY:
+                return start, end
+        except ValueError:
+            continue
+    for match in HUMAN_NUMERIC_DATE_RE.finditer(normalized):
+        day, month, year = match.groups()
+        try:
+            iso = dt.date(int(year), int(month), int(day)).isoformat()
+            if iso >= TODAY:
+                return iso, iso
+        except ValueError:
+            continue
+    return None, None
+
+
+def _visible_text(soup):
+    clone = BeautifulSoup(str(soup), "lxml")
+    for hidden in clone.select("[aria-hidden='true'], script, style"):
+        hidden.decompose()
+    return clone.get_text(" ", strip=True)
+
+
 def nodes(value):
     if isinstance(value, dict):
         yield value
@@ -301,13 +389,17 @@ def parse_schema(node, base, source, city="", code="", *, tech_and_french=False,
         not physical and any(isinstance(p, dict) and "VirtualLocation" in types(p) for p in places)
     )) and "MixedEventAttendanceMode" not in mode
     address = next((p["address"] for p in physical if isinstance(p.get("address"), dict)), {})
-    city = string(address.get("addressLocality")) or city
+    postal_code = string(address.get("postalCode"))
+    raw_locality = string(address.get("addressLocality")) or city
     country = address.get("addressCountry")
     if isinstance(country, dict):
         country = country.get("identifier") or country.get("name")
     country_str = string(country)
     code = COUNTRY_CODES.get(norm(country_str), code if not country_str else "")
-    city, inferred_code = CITIES.get(norm(city), (city, ""))
+    if postal_code.startswith("974") and norm(raw_locality) == "saint-denis":
+        city, inferred_code = "Saint-Denis de La Réunion", "RE"
+    else:
+        city, inferred_code = CITIES.get(norm(raw_locality), (raw_locality, ""))
     code = code or inferred_code
     start = date(node.get("startDate"))
     end = date(node.get("endDate")) or start
@@ -324,7 +416,14 @@ def parse_schema(node, base, source, city="", code="", *, tech_and_french=False,
         return None
     if source != AFUP and not in_scope(city, code, text, online, "" if online and source == "meetup" else language):
         return None
-    return Event(title, url, start, end, "En ligne" if online else city, "" if online else code, online, [source])
+    return Event(
+        title, url, start, end,
+        "En ligne" if online else city,
+        "" if online else code,
+        online,
+        [source],
+        topics=infer_topics(text),
+    )
 
 
 def get(client, url, **kwargs):
@@ -335,6 +434,16 @@ def get(client, url, **kwargs):
     except httpx.HTTPError as exc:
         logging.warning("%s · %s", url, exc)
         return None
+
+
+def _extract_cfp(cfp_dict, base_url):
+    if not isinstance(cfp_dict, dict):
+        return "", None
+    until = date(cfp_dict.get("untilDate"))
+    link = url_for(cfp_dict.get("link"), base_url)
+    if until and until >= TODAY and link:
+        return link, until
+    return "", None
 
 
 def developers(client):
@@ -354,14 +463,67 @@ def developers(client):
         online = country in ONLINE or norm(city) in ONLINE or bool(ONLINE_TITLE.search(title))
         canonical, inferred = CITIES.get(norm(city), (city, ""))
         code = COUNTRY_CODES.get(country, inferred if not country else "")
+        raw_tags = [string(tag.get("value")) for tag in item.get("tags", []) if isinstance(tag, dict)]
         languages = [string(tag.get("value")) for tag in item.get("tags", [])
                      if isinstance(tag, dict) and tag.get("key") == "language"]
         language = "fr" if any(french("", lang) for lang in languages if lang) else next(iter(languages), "")
         if item.get("status") in {"cancelled", "canceled", "postponed"}:
             continue
-        if in_scope(canonical, code, f'{title} {string(item.get("description"))}', online, language):
-            yield Event(title, url_for(item.get("hyperlink"), url) or url, dates[0], dates[-1],
-                        "En ligne" if online else canonical, "" if online else code, online, ["developers.events"])
+        text = f'{title} {string(item.get("description"))} {" ".join(raw_tags)}'
+        if in_scope(canonical, code, text, online, language):
+            event_url = url_for(item.get("hyperlink"), url) or url
+            cfp_url, cfp_end = _extract_cfp(item.get("cfp"), event_url)
+            yield Event(
+                title, event_url, dates[0], dates[-1],
+                "En ligne" if online else canonical,
+                "" if online else code,
+                online,
+                ["developers.events"],
+                cfp_url=cfp_url,
+                cfp_end=cfp_end,
+                topics=infer_topics(text),
+            )
+
+
+def enrich_cfps(client, events):
+    """Enrichit les événements existants avec le flux ouvert all-cfps.json de developers.events."""
+    response = get(client, "https://developers.events/all-cfps.json")
+    if response is None:
+        return
+    try:
+        items = response.json()
+    except ValueError:
+        return
+    by_url = {}
+    by_title = {}
+    for event in events:
+        if event.start:
+            for u in [event.url, *event.extra_urls]:
+                if host := dedicated_host(u):
+                    by_url.setdefault(host, []).append(event)
+            by_title.setdefault((clean_title(event.title), event.start[:7]), []).append(event)
+
+    for entry in items:
+        if not isinstance(entry, dict):
+            continue
+        until = date(entry.get("untilDate"))
+        conf = entry.get("conf") or {}
+        if not until or until < TODAY or not isinstance(conf, dict):
+            continue
+        conf_url = url_for(conf.get("hyperlink"), "https://developers.events/")
+        cfp_link = url_for(entry.get("link"), conf_url or "https://developers.events/")
+        if not cfp_link:
+            continue
+        conf_dates = sorted(day for v in conf.get("date", []) or [] if (day := date(v)))
+        month_prefix = conf_dates[0][:7] if conf_dates else ""
+        candidates = []
+        if host := dedicated_host(conf_url):
+            candidates.extend(by_url.get(host, ()))
+        if not candidates and conf.get("name") and month_prefix:
+            candidates.extend(by_title.get((clean_title(string(conf["name"])), month_prefix), ()))
+        for target in candidates:
+            if not target.cfp_url or (target.cfp_end or "") < until:
+                target.cfp_url, target.cfp_end = cfp_link, until
 
 
 def afup_agenda_links(soup, base):
@@ -402,6 +564,31 @@ def infer_afup_location(title, url, head_metadata, html=None):
     return "", ""
 
 
+def _luma_next_events(soup, base, source, city="", code="", *, tech_and_french=False):
+    for payload in scripts(soup, id="__NEXT_DATA__"):
+        seen = set()
+        for node in nodes(payload):
+            if not (isinstance(node, dict) and node.get("name") and node.get("start_at")):
+                continue
+            event_url = url_for(node.get("url"), "https://luma.com/") if node.get("url") else base
+            if event_url in seen:
+                continue
+            seen.add(event_url)
+            address = node.get("geo_address_json") or {}
+            event = parse_schema({
+                "name": node["name"],
+                "description": node.get("description") or node.get("description_md") or node.get("description_text"),
+                "startDate": node["start_at"],
+                "endDate": node.get("end_at"),
+                "url": event_url,
+                "inLanguage": node.get("language"),
+                "eventAttendanceMode": "OnlineEventAttendanceMode" if node.get("location_type") == "online" else "",
+                "location": {"address": {"addressLocality": address.get("city"), "addressCountry": address.get("country")}} if isinstance(address, dict) else {},
+            }, base, source, city, code, tech_and_french=tech_and_french)
+            if event:
+                yield event
+
+
 def _fetch_afup_entry(client, title, url):
     page = get(client, url)
     metadata = [title]
@@ -418,6 +605,8 @@ def _fetch_afup_entry(client, title, url):
         home_url = str(page.url)
         home_events = list(schema_events(html))
         upcoming.extend(event for node in home_events if (event := parse_schema(node, home_url, AFUP)))
+        if host_of(home_url) in {"luma.com", "lu.ma"}:
+            upcoming.extend(_luma_next_events(html, home_url, AFUP))
         if not upcoming:
             for agenda_url in list(afup_agenda_links(html, home_url))[:2]:
                 agenda = get(client, agenda_url, timeout=8)
@@ -425,6 +614,20 @@ def _fetch_afup_entry(client, title, url):
                     agenda_html = BeautifulSoup(agenda.content, "lxml")
                     upcoming.extend(event for node in schema_events(agenda_html)
                                     if (event := parse_schema(node, str(agenda.url), AFUP)))
+        if not upcoming:
+            ext_seen = set()
+            for link in html.select("a[href]"):
+                ext_url = url_for(link.get("href"), home_url)
+                if not ext_url or ext_url in ext_seen or not EVENT_PLATFORM_RE.search(ext_url):
+                    continue
+                ext_seen.add(ext_url)
+                if len(ext_seen) > 4:
+                    break
+                detail = get(client, ext_url, timeout=8)
+                if detail is not None:
+                    detail_html = BeautifulSoup(detail.content, "lxml")
+                    upcoming.extend(event for node in schema_events(detail_html)
+                                    if (event := parse_schema(node, str(detail.url), AFUP)))
         for node in home_events:
             for place in nodes(node.get("location")):
                 locality = string(place.get("addressLocality"))
@@ -444,11 +647,13 @@ def _fetch_afup_entry(client, title, url):
         for event in upcoming:
             if not event.online and not event.city and city:
                 event.city, event.code = city, code
+            if not event.topics:
+                event.topics = infer_topics(" ".join(metadata))
             if event.url != url and url not in event.extra_urls:
                 event.extra_urls.append(url)
             results.append(event)
         return results
-    return [Event(title, url, None, None, city, code, False, [AFUP])]
+    return [Event(title, url, None, None, city, code, False, [AFUP], topics=infer_topics(" ".join(metadata)))]
 
 
 def afup(client):
@@ -475,132 +680,6 @@ def afup(client):
     with ThreadPoolExecutor(max_workers=6) as pool:
         for entries in pool.map(lambda item: _fetch_afup_entry(client, *item), targets):
             yield from entries
-
-
-def regional(client):
-    pairs = (("EU", "FR"), ("EU", "BE"), ("EU", "CH"), ("EU", "LU"),
-             ("NA", "CA"), ("AF", "SN"), ("AF", "CI"), ("AF", "MA"), ("AF", "TN"))
-
-    def fetch_region(pair):
-        region, code = pair
-        url = f"https://dev.events/{region}/{code}"
-        response = get(client, url)
-        if response is None:
-            return []
-        return [
-            event
-            for node in schema_events(BeautifulSoup(response.content, "lxml"))
-            if (event := parse_schema(node, str(response.url), "dev.events", code=code))
-        ]
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for entries in pool.map(fetch_region, pairs):
-            yield from entries
-
-
-def luma(client):
-    for slug, city, code in (("paris", "Paris", "FR"), ("lyon", "Lyon", "FR"), ("bordeaux", "Bordeaux", "FR"),
-                             ("lille", "Lille", "FR"), ("brussels", "Bruxelles", "BE"),
-                             ("geneva", "Genève", "CH"), ("montreal", "Montréal", "CA")):
-        response = get(client, f"https://luma.com/{slug}")
-        if response is None:
-            continue
-        soup = BeautifulSoup(response.content, "lxml")
-        base = str(response.url)
-        structured_urls = set()
-        for node in schema_events(soup):
-            title = string(node.get("name"))
-            event_url = url_for(node.get("url"), base)
-            if event_url != base and urlsplit(event_url).hostname in {"luma.com", "lu.ma"} and TECH.search(title) and not node.get("description"):
-                detail = get(client, event_url)
-                if detail is not None:
-                    detail_soup = BeautifulSoup(detail.content, "lxml")
-                    matching = next((item for item in schema_events(detail_soup) if item.get("name") == title), {})
-                    node = {**node, **matching}
-                    if not node.get("description"):
-                        meta = detail_soup.select_one('meta[property="og:description"]')
-                        if meta:
-                            node["description"] = meta.get("content")
-            event = parse_schema(node, base, "luma", city, code, tech_and_french=True)
-            if event:
-                structured_urls.add(event.url.rstrip("/"))
-                yield event
-        for payload in scripts(soup, id="__NEXT_DATA__"):
-            for node in nodes(payload):
-                if not (node.get("name") and node.get("start_at")):
-                    continue
-                event_url = url_for(node.get("url"), "https://luma.com/") if node.get("url") else base
-                if event_url.rstrip("/") in structured_urls:
-                    continue
-                address = node.get("geo_address_json") or {}
-                event = parse_schema({
-                    "name": node["name"], "description": node.get("description") or node.get("description_md") or node.get("description_text"),
-                    "startDate": node["start_at"], "endDate": node.get("end_at"),
-                    "url": event_url,
-                    "inLanguage": node.get("language"),
-                    "eventAttendanceMode": "OnlineEventAttendanceMode" if node.get("location_type") == "online" else "",
-                    "location": {"address": {"addressLocality": address.get("city"), "addressCountry": address.get("country")}} if isinstance(address, dict) else {},
-                }, base, "luma", city, code, tech_and_french=True)
-                if event:
-                    yield event
-
-
-def meetup(client):
-    targets = (
-        ("fr--Paris", "Paris", "FR"), ("fr--Lyon", "Lyon", "FR"), ("fr--Nantes", "Nantes", "FR"),
-        ("fr--Toulouse", "Toulouse", "FR"), ("fr--Bordeaux", "Bordeaux", "FR"), ("fr--Lille", "Lille", "FR"),
-        ("be--Brussels", "Bruxelles", "BE"), ("ch--Geneva", "Genève", "CH"), ("ca--qc--Montreal", "Montréal", "CA"),
-    )
-
-    def fetch_city(target):
-        slug, city, code = target
-        response = get(client, "https://www.meetup.com/fr-FR/find/", params={
-            "location": slug, "source": "EVENTS", "categoryId": "546",
-        })
-        if response is None:
-            return []
-        return [
-            event
-            for node in schema_events(BeautifulSoup(response.content, "lxml"))
-            if (event := parse_schema(
-                node, str(response.url), "meetup", city, code,
-                require_tech=True, multilingual_french=True,
-            ))
-        ]
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for entries in pool.map(fetch_city, targets):
-            yield from entries
-
-
-def parse_human_dates(text):
-    normalized = norm(text)
-    for match in HUMAN_MONTH_RE.finditer(normalized):
-        day1, day2, month_name, year = match.groups()
-        month = MONTH_NUMBERS[month_name]
-        try:
-            start = dt.date(int(year), month, int(day1)).isoformat()
-            end = dt.date(int(year), month, int(day2 or day1)).isoformat()
-            if start <= end and end >= TODAY:
-                return start, end
-        except ValueError:
-            continue
-    for match in HUMAN_NUMERIC_DATE_RE.finditer(normalized):
-        day, month, year = match.groups()
-        try:
-            iso = dt.date(int(year), int(month), int(day)).isoformat()
-            if iso >= TODAY:
-                return iso, iso
-        except ValueError:
-            continue
-    return None, None
-
-
-def _visible_text(soup):
-    clone = BeautifulSoup(str(soup), "lxml")
-    for hidden in clone.select("[aria-hidden='true'], script, style"):
-        hidden.decompose()
-    return clone.get_text(" ", strip=True)
 
 
 def alafrench(client):
@@ -665,7 +744,7 @@ def alafrench(client):
             if detail_h1
             else (detail_soup.title.get_text(" ", strip=True) if detail_soup.title else home_title)
         )
-        postal_match = re.search(r"\b\d{5}\s+(" + "|".join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r")(?!\w)", norm(detail_text))
+        postal_match = POSTAL_CITY_PATTERN.search(norm(detail_text))
         city_match = postal_match or CITY_PATTERN.search(norm(detail_text))
         city, code = CITIES[city_match.group(1 if postal_match else 0)] if city_match else (home_city, home_code)
         is_flagship = bool(ALAFRENCH_RE.search(norm(detail_title))) and "conf" in norm(detail_title)
@@ -681,27 +760,271 @@ def alafrench(client):
             False,
             [ALAFRENCH],
             extras,
+            topics=infer_topics(f"{home_title} {home_text}"),
         ))
 
     if not upcoming:
         start, end = parse_human_dates(home_text)
         if start:
-            upcoming.append(Event(home_title, home_url, start, end, home_city, home_code, False, [ALAFRENCH]))
+            upcoming.append(Event(
+                home_title, home_url, start, end, home_city, home_code, False, [ALAFRENCH],
+                topics=infer_topics(f"{home_title} {home_text}"),
+            ))
 
     if upcoming:
         yield from upcoming
     else:
-        yield Event("À la French", home_url, None, None, home_city, home_code, False, [ALAFRENCH])
+        yield Event("À la French", home_url, None, None, home_city, home_code, False, [ALAFRENCH], topics=["dev", "ia"])
 
 
-def tag_alafrench(events):
-    """Rattache à À la French les événements mentionnant explicitement À la French ou alafrench."""
-    for event in events:
-        if ALAFRENCH in event.sources:
+def agendatech(client):
+    """Collecte l'agenda éditorial Agenda Tech (agenda-tech.com)."""
+    base = "https://www.agenda-tech.com"
+    index = get(client, f"{base}/agenda")
+    if index is None:
+        return
+    index_soup = BeautifulSoup(index.content, "lxml")
+    current_ym = TODAY[:7]
+    month_urls = sorted({
+        url_for(a["href"], base)
+        for a in index_soup.select("a[href^='/agenda/20']")
+        if len(a["href"].rsplit("/", 1)[-1]) == 7 and a["href"].rsplit("/", 1)[-1] >= current_ym
+    })[:10]
+
+    event_urls = {url_for(a["href"], base) for a in index_soup.select("a[href^='/events/']")}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for resp in pool.map(lambda u: get(client, u), month_urls):
+            if resp is not None:
+                msoup = BeautifulSoup(resp.content, "lxml")
+                event_urls.update(url_for(a["href"], base) for a in msoup.select("a[href^='/events/']"))
+
+    def fetch_detail(event_url):
+        resp = get(client, event_url, timeout=10)
+        if resp is None:
+            return []
+        dsoup = BeautifulSoup(resp.content, "lxml")
+        results = []
+        for node in schema_events(dsoup):
+            event = parse_schema(node, str(resp.url), "agenda-tech.com", require_tech=True)
+            if event:
+                org = node.get("organizer")
+                org_url = url_for(org.get("url"), str(resp.url)) if isinstance(org, dict) else ""
+                if org_url and dedicated_host(org_url) and org_url not in event.extra_urls and org_url != event.url:
+                    event.extra_urls.append(org_url)
+                results.append(event)
+        return results
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for entries in pool.map(fetch_detail, sorted(filter(None, event_urls))):
+            yield from entries
+
+
+def agendadulibre(client):
+    """Collecte les événements tech et logiciels libres depuis le flux JSON public de l'Agenda du Libre."""
+    url = "https://www.agendadulibre.org/events.json"
+    response = get(client, url)
+    if response is None:
+        return
+    try:
+        items = response.json()
+    except ValueError:
+        return
+    seen_series = set()
+    for item in sorted(items, key=lambda x: string(x.get("start_time")) if isinstance(x, dict) else ""):
+        if not isinstance(item, dict):
             continue
-        haystack = norm(" ".join([event.title, event.url, *event.extra_urls]))
-        if ALAFRENCH_RE.search(haystack):
-            event.sources = sorted(set([*event.sources, ALAFRENCH]))
+        title = string(item.get("title"))
+        start = date(item.get("start_time"))
+        end = date(item.get("end_time")) or start
+        if not title or not start or not end or end < TODAY:
+            continue
+        if (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days > 7:
+            continue
+        tags_raw = string(item.get("tags"))
+        desc_text = BeautifulSoup(string(item.get("description")), "lxml").get_text(" ", strip=True)
+        full_text = f"{title} {tags_raw} {desc_text}"
+        if not ADL_TECH.search(f"{title} {tags_raw}") or ADL_EXCLUDE.search(f"{title} {tags_raw}"):
+            continue
+        raw_city = string(item.get("city"))
+        online = item.get("locality") == 1 or norm(raw_city) in ONLINE or bool(ONLINE_TITLE.search(title))
+        series_key = (clean_title(title), norm(raw_city))
+        if series_key in seen_series:
+            continue
+        seen_series.add(series_key)
+        region = norm(string(item.get("region")))
+        if "reunion" in region and norm(raw_city) == "saint-denis":
+            city, code = "Saint-Denis de La Réunion", "RE"
+        else:
+            city, inferred = CITIES.get(norm(raw_city), (raw_city, ""))
+            code = inferred or ("CH" if "suisse" in region else "BE" if "belgique" in region else "CA" if "quebec" in region else ("FR" if raw_city else ""))
+        adl_link = f"https://www.agendadulibre.org/events/{item['id']}" if item.get("id") else url
+        ext_url = url_for(item.get("url"), adl_link)
+        primary_url = ext_url or adl_link
+        extras = [adl_link] if ext_url and ext_url != adl_link else []
+        lat, lon = item.get("latitude"), item.get("longitude")
+        coords = None
+        if not online and isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and -90 <= lat <= 90 and -180 <= lon <= 180:
+            coords = (float(lat), float(lon))
+        topics = infer_topics(full_text)
+        if "oss" not in topics:
+            topics = (["oss", *topics])[:3]
+        yield Event(
+            title, primary_url, start, end,
+            "En ligne" if online else city,
+            "" if online else code,
+            online,
+            ["agendadulibre.org"],
+            extras,
+            coords=coords,
+            topics=topics,
+        )
+
+
+def fost(client):
+    """Collecte les conférences fédérées de FOST Paris (joinfost.io/events/paris)."""
+    base = "https://joinfost.io/events/paris"
+    response = get(client, base)
+    if response is None:
+        return
+    soup = BeautifulSoup(response.content, "lxml")
+    title_text = soup.title.get_text(" ", strip=True) if soup.title else ""
+    default_start, default_end = parse_human_dates(title_text)
+    if not default_start:
+        default_start, default_end = parse_human_dates(_visible_text(soup))
+    if not default_start:
+        return
+
+    cards = []
+    seen = set()
+    for link in soup.select("a[href]"):
+        label = re.sub(r"\s+", " ", link.get_text(" ", strip=True))
+        if "→" not in label:
+            continue
+        href = url_for(link.get("href"), base)
+        if not href or href in seen:
+            continue
+        seen.add(href)
+        name, _, tagline = label.partition("→")
+        name = name.strip()
+        if name:
+            cards.append((name, tagline.strip(), href))
+
+    def resolve_card(card):
+        name, tagline, href = card
+        start, end = default_start, default_end
+        city, code = "Puteaux", "FR"
+        if "portal.joinfost.io/event/" in href:
+            detail = get(client, href, timeout=8)
+            if detail is not None:
+                dsoup = BeautifulSoup(detail.content, "lxml")
+                dtext = _visible_text(dsoup)
+                d_start, d_end = parse_human_dates(dtext)
+                if d_start:
+                    start, end = d_start, d_end
+                pmatch = POSTAL_CITY_PATTERN.search(norm(dtext))
+                if pmatch:
+                    city, code = CITIES[pmatch.group(1)]
+        if end < TODAY:
+            return None
+        return Event(
+            name, href, start, end, city, code, False, ["fost"],
+            topics=infer_topics(f"{name} {tagline}") or ["dev"],
+        )
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for event in pool.map(resolve_card, cards):
+            if event is not None:
+                yield event
+
+
+def regional(client):
+    pairs = (("EU", "FR"), ("EU", "BE"), ("EU", "CH"), ("EU", "LU"),
+             ("NA", "CA"), ("AF", "SN"), ("AF", "CI"), ("AF", "MA"), ("AF", "TN"))
+
+    def fetch_region(pair):
+        region, code = pair
+        url = f"https://dev.events/{region}/{code}"
+        response = get(client, url)
+        if response is None:
+            return []
+        results = []
+        for node in schema_events(BeautifulSoup(response.content, "lxml")):
+            event = parse_schema(node, str(response.url), "dev.events")
+            if event is None:
+                places = node.get("location") or []
+                places = places if isinstance(places, list) else [places]
+                addr = next((p["address"] for p in places if isinstance(p, dict) and isinstance(p.get("address"), dict)), {})
+                loc_city = norm(string(addr.get("addressLocality")))
+                if not string(addr.get("addressCountry")) and CITIES.get(loc_city, ("", ""))[1] == code:
+                    event = parse_schema(node, str(response.url), "dev.events", code=code)
+            if event and (event.online or event.code == code):
+                results.append(event)
+        return results
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for entries in pool.map(fetch_region, pairs):
+            yield from entries
+
+
+def luma(client):
+    for slug, city, code in (("paris", "Paris", "FR"), ("bordeaux", "Bordeaux", "FR"),
+                             ("brussels", "Bruxelles", "BE"), ("geneva", "Genève", "CH"),
+                             ("montreal", "Montréal", "CA")):
+        response = get(client, f"https://luma.com/{slug}")
+        if response is None:
+            continue
+        soup = BeautifulSoup(response.content, "lxml")
+        base = str(response.url)
+        structured_urls = set()
+        for node in schema_events(soup):
+            title = string(node.get("name"))
+            event_url = url_for(node.get("url"), base)
+            if event_url != base and urlsplit(event_url).hostname in {"luma.com", "lu.ma"} and TECH.search(title) and not node.get("description"):
+                detail = get(client, event_url)
+                if detail is not None:
+                    detail_soup = BeautifulSoup(detail.content, "lxml")
+                    matching = next((item for item in schema_events(detail_soup) if item.get("name") == title), {})
+                    node = {**node, **matching}
+                    if not node.get("description"):
+                        meta = detail_soup.select_one('meta[property="og:description"]')
+                        if meta:
+                            node["description"] = meta.get("content")
+            event = parse_schema(node, base, "luma", city, code, tech_and_french=True)
+            if event:
+                structured_urls.add(event.url.rstrip("/"))
+                yield event
+        for event in _luma_next_events(soup, base, "luma", city, code, tech_and_french=True):
+            if event.url.rstrip("/") not in structured_urls:
+                structured_urls.add(event.url.rstrip("/"))
+                yield event
+
+
+def meetup(client):
+    targets = (
+        ("fr--Paris", "Paris", "FR"), ("fr--Lyon", "Lyon", "FR"), ("fr--Nantes", "Nantes", "FR"),
+        ("fr--Toulouse", "Toulouse", "FR"), ("fr--Bordeaux", "Bordeaux", "FR"), ("fr--Lille", "Lille", "FR"),
+        ("be--Brussels", "Bruxelles", "BE"), ("ch--Geneva", "Genève", "CH"), ("ca--qc--Montreal", "Montréal", "CA"),
+    )
+
+    def fetch_city(target):
+        slug, city, code = target
+        response = get(client, "https://www.meetup.com/fr-FR/find/", params={
+            "location": slug, "source": "EVENTS", "categoryId": "546",
+        })
+        if response is None:
+            return []
+        return [
+            event
+            for node in schema_events(BeautifulSoup(response.content, "lxml"))
+            if (event := parse_schema(
+                node, str(response.url), "meetup", city, code,
+                require_tech=True, multilingual_french=True,
+            ))
+        ]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for entries in pool.map(fetch_city, targets):
+            yield from entries
 
 
 def meetup_group(url):
@@ -730,6 +1053,7 @@ def tag_afup_meetups(events):
                 groups.setdefault(group, url)
             if event.start is None and (domain := dedicated_host(url)):
                 domains.setdefault(domain, event)
+                domains.setdefault(root_domain(domain), event)
         if event.start is None:
             key = clean_title(event.title, strip_parens=True)
             if len(key) >= 4:
@@ -745,12 +1069,18 @@ def tag_afup_meetups(events):
             if groups[group] != event.url and groups[group] not in event.extra_urls:
                 event.extra_urls.append(groups[group])
         for url in [event.url, *event.extra_urls]:
-            if (domain := dedicated_host(url)) and domain in domains:
-                matched_community = domains[domain]
-                break
+            if domain := dedicated_host(url):
+                matched_community = domains.get(domain) or domains.get(root_domain(domain))
+                if matched_community:
+                    break
         if matched_community is None:
             key = clean_title(event.title, strip_parens=True)
             candidate = communities_by_name.get(key)
+            if candidate is None:
+                for comm_key, comm in communities_by_name.items():
+                    if len(comm_key) >= 7 and key.startswith(comm_key + " "):
+                        candidate = comm
+                        break
             if candidate and (
                 not candidate.city or not event.city
                 or metro_city(candidate.city, candidate.code) == metro_city(event.city, event.code)
@@ -767,6 +1097,16 @@ def tag_afup_meetups(events):
 
     if absorbed:
         events[:] = [event for event in events if id(event) not in absorbed]
+
+
+def tag_alafrench(events):
+    """Rattache à À la French les événements mentionnant explicitement À la French ou alafrench."""
+    for event in events:
+        if ALAFRENCH in event.sources:
+            continue
+        haystack = norm(" ".join([event.title, event.url, *event.extra_urls]))
+        if ALAFRENCH_RE.search(haystack):
+            event.sources = sorted(set([*event.sources, ALAFRENCH]))
 
 
 def _same_url(url_a, url_b):
@@ -836,14 +1176,13 @@ def _merge_event(existing, incoming):
         existing.title = incoming.title
     if not existing.city and incoming.city:
         existing.city, existing.code, existing.online = incoming.city, incoming.code, incoming.online
-    elif (
-        not existing.online and not incoming.online
-        and existing.city and incoming.city
-        and norm(existing.city) in METRO_AREAS
-        and norm(incoming.city) == METRO_AREAS[norm(existing.city)]
-        and url_rank(incoming.url) >= url_rank(existing.url)
-    ):
-        pass
+    if not existing.coords and incoming.coords:
+        existing.coords = incoming.coords
+    if incoming.cfp_url and (not existing.cfp_url or (incoming.cfp_end or "") > (existing.cfp_end or "")):
+        existing.cfp_url, existing.cfp_end = incoming.cfp_url, incoming.cfp_end
+    if incoming.topics:
+        merged_topics = list(dict.fromkeys([*existing.topics, *incoming.topics]))
+        existing.topics = merged_topics[:3]
     if existing.start and incoming.start:
         existing.start = min(existing.start, incoming.start)
     existing.end = max(filter(None, [existing.end, incoming.end]), default=existing.start)
@@ -895,22 +1234,30 @@ class Geocoder:
         if row and row[0] is not None:
             return row
         coords = None
-        if code == "FR":
-            response = get(client, "https://data.geopf.fr/geocodage/search/", params={"q": canonical_city, "index": "address", "type": "municipality", "limit": 1})
+        ban_checked = False
+        if code in {"FR", "GP", "MQ", "GF", "RE", "YT"}:
+            query_city = canonical_city.removesuffix(" de La Réunion")
+            params = {"q": query_city, "index": "address", "type": "municipality", "limit": 1}
+            if code != "FR":
+                dept_prefix = {"GP": "971", "MQ": "972", "GF": "973", "RE": "974", "YT": "976"}[code]
+                params["q"] = f"{query_city} {dept_prefix}"
+            response = get(client, "https://data.geopf.fr/geocodage/search/", params=params)
             if response is not None:
+                ban_checked = True
                 try:
                     feature = next(iter(response.json()["features"]), None)
-                    if feature and float(feature["properties"].get("score", 0)) >= .65:
+                    if feature and float(feature["properties"].get("score", 0)) >= .6:
                         lon, lat = feature["geometry"]["coordinates"]
                         coords = float(lat), float(lon)
                 except (ValueError, KeyError, TypeError):
                     logging.warning("Réponse de la BAN illisible pour %s", canonical_city)
-        if coords is None:
+        if coords is None and not ban_checked:
             if self.last_request is not None:
                 time.sleep(max(0, 15.1 - (time.monotonic() - self.last_request)))
             self.last_request = time.monotonic()
             endpoint = os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org/search")
-            response = get(client, endpoint, params={"city": canonical_city, "countrycodes": code.lower(), "format": "jsonv2", "limit": 1})
+            query_city = canonical_city.removesuffix(" de La Réunion")
+            response = get(client, endpoint, params={"city": query_city, "countrycodes": code.lower(), "format": "jsonv2", "limit": 1})
             if response is not None:
                 try:
                     item = next(iter(response.json()), None)
@@ -929,13 +1276,23 @@ class Geocoder:
 def export(client, events, geocoder, output):
     features = []
     for event in events:
-        coords = None if event.online else geocoder.coordinates(client, event.city, event.code)
+        coords = None if event.online else (event.coords or geocoder.coordinates(client, event.city, event.code))
         geometry = {"type": "Point", "coordinates": [round(coords[1], 5), round(coords[0], 5)]} if coords else None
+        display_city = event.city.removesuffix(" de La Réunion") if event.code == "RE" else event.city
         features.append({"type": "Feature", "geometry": geometry, "properties": {
-            "name": event.title, "url": event.url, "extra_urls": event.extra_urls,
-            "start_date": event.start, "end_date": event.end, "city": event.city,
-            "country": COUNTRIES.get(event.code, ("", ""))[0], "is_online": event.online,
-            "is_afup_signatory": AFUP in event.sources, "sources": event.sources,
+            "name": event.title,
+            "url": event.url,
+            "extra_urls": event.extra_urls,
+            "start_date": event.start,
+            "end_date": event.end,
+            "city": display_city,
+            "country": COUNTRIES.get(event.code, ("", ""))[0],
+            "is_online": event.online,
+            "is_afup_signatory": AFUP in event.sources,
+            "sources": event.sources,
+            "topics": event.topics,
+            "cfp_url": event.cfp_url or None,
+            "cfp_end_date": event.cfp_end,
         }})
     payload = {"type": "FeatureCollection", "metadata": {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "total": len(features),
@@ -955,11 +1312,11 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s · %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     contact = quote(os.environ.get("GEOCODER_CONTACT", "").strip(), safe=":/@.+-")
-    headers = {"User-Agent": f"CarteEventsTechFrancophones/1.1 ({contact or 'collecteur open source'})",
+    headers = {"User-Agent": f"CarteEventsTechFrancophones/1.2 ({contact or 'collecteur open source'})",
                "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.5"}
     with httpx.Client(headers=headers, timeout=15, follow_redirects=True) as client, closing(sqlite3.connect(ROOT / ".geocache.sqlite")) as db:
         raw_events = []
-        for source in (afup, alafrench, developers, regional, luma, meetup):
+        for source in (afup, alafrench, developers, agendatech, agendadulibre, fost, regional, luma, meetup):
             try:
                 entries = list(source(client))
                 raw_events.extend(entries)
@@ -971,6 +1328,7 @@ def main():
         tag_afup_meetups(raw_events)
         tag_alafrench(raw_events)
         events = deduplicate(raw_events)
+        enrich_cfps(client, events)
         export(client, events, Geocoder(db), OUTPUT)
         logging.info("%s · %s entrées distinctes", OUTPUT, len(events))
 

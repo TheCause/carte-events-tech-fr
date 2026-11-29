@@ -7,23 +7,43 @@ const filterForm = $('filter-form');
 const resetBtn = $('reset');
 const controls = {
   query: $('query'),
+  topic: $('topic'),
   period: $('period'),
   country: $('country'),
   source: $('source'),
   place: $('place'),
   afup: $('afup'),
+  cfp: $('cfp'),
 };
 
 const SOURCE_LABELS = {
   afup_lettre_ouverte: 'AFUP',
   alafrench: 'À la French',
+  'agenda-tech.com': 'Agenda Tech',
+  'agendadulibre.org': 'Agenda du Libre',
+  fost: 'FOST',
   luma: 'Luma',
   meetup: 'Meetup',
+};
+
+const TOPIC_LABELS = {
+  ia: 'IA',
+  dev: 'Dev',
+  cloud: 'Cloud & DevOps',
+  cyber: 'Cyber',
+  data: 'Data',
+  oss: 'Open Source',
+  produit: 'Produit & UX',
+  greentech: 'GreenTech',
 };
 
 const MONTHS_FR = [
   'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
   'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+const MONTHS_TITLE = [
+  'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+  'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
 ];
 const MONTHS_SHORT = [
   'JAN', 'FÉV', 'MAR', 'AVR', 'MAI', 'JUN',
@@ -91,6 +111,16 @@ function formatCalendarDate(isoDate) {
   const [, year, month, day] = match;
   const monthName = MONTHS_FR[Number(month) - 1];
   return monthName ? `${Number(day)} ${monthName} ${year}` : isoDate;
+}
+
+function formatMonthGroupLabel(groupKey) {
+  if (groupKey === 'communities') return 'Communautés & réseaux sans date annoncée';
+  const [year, month] = groupKey.split('-').map(Number);
+  return `${MONTHS_TITLE[month - 1] || groupKey} ${year}`;
+}
+
+function hasOpenCfp(p, today) {
+  return Boolean(p.cfp_url && (!p.cfp_end_date || p.cfp_end_date >= today));
 }
 
 function element(tag, text, className) {
@@ -175,17 +205,31 @@ function buildDateTile(p) {
   return tile;
 }
 
-function buildBadges(p) {
+function buildBadges(p, today, includeTopics = true) {
   const wrap = element('div', '', 'badges');
+  if (p.start_date && p.start_date <= today && (p.end_date || p.start_date) >= today) {
+    wrap.append(element('span', 'En cours', 'badge live'));
+  }
   if (p.is_afup_signatory) {
     const b = element('span', '', 'badge afup');
     b.append(icon(['m12 2 2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6Z'], 11), 'Signataire AFUP');
     wrap.append(b);
   }
+  if (hasOpenCfp(p, today)) {
+    const label = p.cfp_end_date ? `CFP · jusqu’au ${formatCalendarDate(p.cfp_end_date)}` : 'CFP ouvert';
+    wrap.append(element('span', label, 'badge cfp'));
+  }
   if (p.is_online) {
     wrap.append(element('span', 'En ligne', 'badge online'));
   } else if (!p.start_date) {
     wrap.append(element('span', 'Communauté', 'badge'));
+  }
+  if (includeTopics && Array.isArray(p.topics)) {
+    for (const slug of p.topics) {
+      if (TOPIC_LABELS[slug]) {
+        wrap.append(element('span', TOPIC_LABELS[slug], 'badge topic'));
+      }
+    }
   }
   return wrap.childNodes.length ? wrap : null;
 }
@@ -264,11 +308,11 @@ function coordinates(feature) {
   return Number.isFinite(lat) && Number.isFinite(lon) ? [lat, lon] : null;
 }
 
-function markerFor(feature, onOpen) {
+function markerFor(feature, today, onOpen) {
   const p = feature.properties;
   const popup = element('div');
   popup.append(link(p.url, p.name, 'popup-title'));
-  const badges = buildBadges(p);
+  const badges = buildBadges(p, today, false);
   if (badges) popup.append(badges);
   popup.append(buildMetaList(p));
 
@@ -287,33 +331,39 @@ function markerFor(feature, onOpen) {
 function hasActiveFilters() {
   return Boolean(
     controls.query.value.trim()
+    || controls.topic.value
     || controls.period.value
     || controls.country.value
     || controls.source.value
     || controls.place.value
-    || controls.afup.checked,
+    || controls.afup.checked
+    || controls.cfp.checked,
   );
 }
 
 function readUrlState() {
   const params = new URLSearchParams(window.location.search);
   controls.query.value = params.get('q') || '';
+  if (params.get('topic')) controls.topic.value = params.get('topic');
   if (params.get('period')) controls.period.value = params.get('period');
   initialCountryParam = params.get('country') || '';
   if (params.get('source')) controls.source.value = params.get('source');
   if (params.get('place')) controls.place.value = params.get('place');
   controls.afup.checked = params.get('afup') === '1' || params.get('afup') === 'true';
+  controls.cfp.checked = params.get('cfp') === '1' || params.get('cfp') === 'true';
 }
 
 function syncUrlState() {
   const url = new URL(window.location.href);
   const entries = [
     ['q', controls.query.value.trim()],
+    ['topic', controls.topic.value],
     ['period', controls.period.value],
     ['country', controls.country.value],
     ['source', controls.source.value],
     ['place', controls.place.value],
     ['afup', controls.afup.checked ? '1' : ''],
+    ['cfp', controls.cfp.checked ? '1' : ''],
   ];
   for (const [key, val] of entries) {
     if (val) url.searchParams.set(key, val);
@@ -349,6 +399,95 @@ function announcePolite(message) {
   }, 300);
 }
 
+function buildCard(feature, today, markers) {
+  const p = feature.properties;
+  const card = element('li', '', 'card');
+  card.append(buildDateTile(p));
+
+  const body = element('div', '', 'card-body');
+  const title = element('h4');
+  title.append(link(p.url, p.name, 'card-title-link'));
+  body.append(title);
+
+  const badges = buildBadges(p, today, true);
+  if (badges) body.append(badges);
+  body.append(buildMetaList(p));
+
+  if (Array.isArray(p.extra_urls) && p.extra_urls.length) {
+    const validExtras = p.extra_urls.map(safeUrl).filter(Boolean);
+    if (validExtras.length) {
+      const extraLine = element('p', 'Voir aussi : ', 'extra-links');
+      validExtras.slice(0, 2).forEach((parsed, index) => {
+        if (index > 0) extraLine.append(' · ');
+        extraLine.append(link(parsed.href, parsed.hostname.replace(/^www\./, '')));
+      });
+      body.append(extraLine);
+    }
+  }
+
+  const footer = element('div', '', 'card-footer');
+  const sourceLabels = (p.sources || []).map(source => SOURCE_LABELS[source] || source).join(' · ');
+  footer.append(element('p', sourceLabels, 'sources'));
+
+  const actions = element('div', '', 'card-actions');
+  if (hasOpenCfp(p, today)) {
+    const cfpLink = link(p.cfp_url, '', 'action-btn cfp-btn');
+    if (cfpLink.tagName === 'A') {
+      cfpLink.setAttribute('aria-label', `CFP · Proposer un sujet pour ${p.name}`);
+      cfpLink.append(
+        icon(['M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z', 'M19 10v2a7 7 0 0 1-14 0v-2', 'M12 19v3'], 13),
+        'CFP',
+      );
+      actions.append(cfpLink);
+    }
+  }
+
+  if (cluster && coordinates(feature)) {
+    const marker = markerFor(feature, today, () => {
+      if (activeCard) activeCard.classList.remove('is-active');
+      activeCard = card;
+      card.classList.add('is-active');
+    });
+    markers.push(marker);
+    const mapBtn = element('button', '', 'action-btn');
+    mapBtn.type = 'button';
+    mapBtn.setAttribute('aria-label', `Localiser sur la carte · ${p.name}`);
+    mapBtn.append(
+      icon(['M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z', 'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z'], 13),
+      'Localiser',
+    );
+    mapBtn.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 58rem)').matches) {
+        $('map-heading').scrollIntoView({ behavior: 'smooth' });
+      }
+      $('map-heading').focus({ preventScroll: true });
+      cluster.zoomToShowLayer(marker, () => {
+        marker.openPopup();
+        opener = mapBtn;
+        marker.getPopup().getElement()?.querySelector('a')?.focus();
+      });
+    });
+    actions.append(mapBtn);
+  }
+
+  if (p.start_date) {
+    const icsBtn = element('button', '', 'action-btn');
+    icsBtn.type = 'button';
+    icsBtn.setAttribute('aria-label', `Ajouter à l’agenda (.ics) · ${p.name}`);
+    icsBtn.append(
+      icon(['M8 2v4', 'M16 2v4', 'M3 10h18', 'M12 14v4', 'M10 16h4', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z'], 13),
+      '.ics',
+    );
+    icsBtn.addEventListener('click', () => downloadIcs(p));
+    actions.append(icsBtn);
+  }
+
+  if (actions.childNodes.length) footer.append(actions);
+  body.append(footer);
+  card.append(body);
+  return card;
+}
+
 function render(announce = false) {
   if (!allFeatures) return;
   resetBtn.hidden = !hasActiveFilters();
@@ -357,17 +496,21 @@ function render(announce = false) {
   const today = todayPlainISO();
   const in30Days = addDaysISO(today, 30);
   const term = normalize(controls.query.value.trim());
+  const selectedTopic = controls.topic.value;
   const period = controls.period.value;
   const selectedCountry = controls.country.value;
   const selectedSource = controls.source.value;
   const selectedPlace = controls.place.value;
   const onlyAfup = controls.afup.checked;
+  const onlyCfp = controls.cfp.checked;
 
   const selected = allFeatures.filter(feature => {
     const p = feature.properties;
     const endDate = p.end_date || p.start_date;
     if (endDate && endDate < today) return false;
     if (onlyAfup && !p.is_afup_signatory) return false;
+    if (onlyCfp && !hasOpenCfp(p, today)) return false;
+    if (selectedTopic && !(p.topics || []).includes(selectedTopic)) return false;
     if (selectedCountry && p.country !== selectedCountry) return false;
     if (selectedSource && !p.sources?.includes(selectedSource)) return false;
     if (selectedPlace && selectedPlace !== featurePlace(feature)) return false;
@@ -375,98 +518,46 @@ function render(announce = false) {
     if (period === 'month' && (!p.start_date || p.start_date > in30Days)) return false;
     if (period === 'communities' && p.start_date) return false;
     if (term) {
-      const haystack = normalize([p.name, p.city, p.country, locationText(p), ...(p.sources || [])].join(' '));
+      const topicWords = (p.topics || []).map(t => TOPIC_LABELS[t] || t);
+      const haystack = normalize([p.name, p.city, p.country, locationText(p), ...(p.sources || []), ...topicWords].join(' '));
       if (!haystack.includes(term)) return false;
     }
     return true;
   });
 
-  const cards = document.createDocumentFragment();
+  const container = document.createDocumentFragment();
   const markers = [];
   activeCard = null;
 
   if (!selected.length) {
-    cards.append(element('li', 'Aucun événement ou communauté ne correspond aux filtres actifs.', 'empty-state'));
-  }
+    container.append(element('p', 'Aucun événement ou communauté ne correspond aux filtres actifs.', 'empty-state'));
+  } else {
+    const grouped = Object.groupBy(
+      selected,
+      f => (f.properties.start_date ? f.properties.start_date.slice(0, 7) : 'communities'),
+    );
+    const groupKeys = Object.keys(grouped).toSorted((a, b) => {
+      if (a === 'communities') return 1;
+      if (b === 'communities') return -1;
+      return a.localeCompare(b);
+    });
 
-  for (const feature of selected) {
-    const p = feature.properties;
-    const card = element('li', '', 'card');
-    card.append(buildDateTile(p));
-
-    const body = element('div', '', 'card-body');
-    const title = element('h3');
-    title.append(link(p.url, p.name, 'card-title-link'));
-    body.append(title);
-
-    const badges = buildBadges(p);
-    if (badges) body.append(badges);
-    body.append(buildMetaList(p));
-
-    if (Array.isArray(p.extra_urls) && p.extra_urls.length) {
-      const validExtras = p.extra_urls.map(safeUrl).filter(Boolean);
-      if (validExtras.length) {
-        const extraLine = element('p', 'Voir aussi : ', 'extra-links');
-        validExtras.slice(0, 2).forEach((parsed, index) => {
-          if (index > 0) extraLine.append(' · ');
-          extraLine.append(link(parsed.href, parsed.hostname.replace(/^www\./, '')));
-        });
-        body.append(extraLine);
+    for (const key of groupKeys) {
+      const items = grouped[key] ?? [];
+      const group = element('div', '', 'month-group');
+      const heading = element('h3', formatMonthGroupLabel(key), 'month-heading');
+      heading.append(element('span', String(items.length), 'month-count'));
+      const ul = element('ul', '', 'month-list');
+      ul.setAttribute('role', 'list');
+      for (const feature of items) {
+        ul.append(buildCard(feature, today, markers));
       }
+      group.append(heading, ul);
+      container.append(group);
     }
-
-    const footer = element('div', '', 'card-footer');
-    const sourceLabels = (p.sources || []).map(source => SOURCE_LABELS[source] || source).join(' · ');
-    footer.append(element('p', sourceLabels, 'sources'));
-
-    const actions = element('div', '', 'card-actions');
-    if (cluster && coordinates(feature)) {
-      const marker = markerFor(feature, () => {
-        if (activeCard) activeCard.classList.remove('is-active');
-        activeCard = card;
-        card.classList.add('is-active');
-      });
-      markers.push(marker);
-      const mapBtn = element('button', '', 'action-btn');
-      mapBtn.type = 'button';
-      mapBtn.setAttribute('aria-label', `Localiser sur la carte · ${p.name}`);
-      mapBtn.append(
-        icon(['M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z', 'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z'], 13),
-        'Localiser',
-      );
-      mapBtn.addEventListener('click', () => {
-        if (window.matchMedia('(max-width: 58rem)').matches) {
-          $('map-heading').scrollIntoView({ behavior: 'smooth' });
-        }
-        $('map-heading').focus({ preventScroll: true });
-        cluster.zoomToShowLayer(marker, () => {
-          marker.openPopup();
-          opener = mapBtn;
-          marker.getPopup().getElement()?.querySelector('a')?.focus();
-        });
-      });
-      actions.append(mapBtn);
-    }
-
-    if (p.start_date) {
-      const icsBtn = element('button', '', 'action-btn');
-      icsBtn.type = 'button';
-      icsBtn.setAttribute('aria-label', `Ajouter à l’agenda (.ics) · ${p.name}`);
-      icsBtn.append(
-        icon(['M8 2v4', 'M16 2v4', 'M3 10h18', 'M12 14v4', 'M10 16h4', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z'], 13),
-        '.ics',
-      );
-      icsBtn.addEventListener('click', () => downloadIcs(p));
-      actions.append(icsBtn);
-    }
-
-    if (actions.childNodes.length) footer.append(actions);
-    body.append(footer);
-    card.append(body);
-    cards.append(card);
   }
 
-  $('list').replaceChildren(cards);
+  $('list').replaceChildren(container);
 
   if (cluster) {
     opener = null;
@@ -478,11 +569,11 @@ function render(announce = false) {
 
   const datedCount = selected.filter(f => f.properties.start_date).length;
   const communityCount = selected.length - datedCount;
-  const onlineCount = selected.filter(f => f.properties.is_online).length;
+  const cfpCount = selected.filter(f => hasOpenCfp(f.properties, today)).length;
   const mappedCount = selected.filter(coordinates).length;
 
   const text = selected.length
-    ? `${datedCount} événement(s) · ${communityCount} communauté(s) · ${mappedCount} sur la carte · ${onlineCount} en ligne`
+    ? `${datedCount} événement(s) · ${communityCount} communauté(s) · ${cfpCount} CFP ouvert(s) · ${mappedCount} sur la carte`
     : 'Aucun résultat pour ces critères.';
   summary.textContent = text;
   if (announce) announcePolite(text);

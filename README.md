@@ -1,6 +1,8 @@
 # Carte des événements tech francophones
 
-La carte recense les prochaines dates d’événements tech francophones et les communautés signataires de la lettre ouverte de l’AFUP. L’interface filtrable (recherche, période, pays, source, format, signataires AFUP) est utilisable au clavier, synchronise ses filtres dans l’URL, permet l’export calendrier `.ics`, s’adapte au thème clair/sombre du système et affiche aussi les événements en ligne ainsi que les communautés sans point sur la carte.
+La carte recense automatiquement les prochaines dates d’événements tech francophones (France hexagonale et Outre-mer, Belgique, Suisse, Luxembourg, Québec/Canada, Afrique francophone), les appels à conférenciers (**CFP** ouverts) et les communautés signataires de la lettre ouverte de l’AFUP.
+
+L’interface filtrable (recherche, thématique, période, pays/territoire, source, format, signataires AFUP, CFP ouverts) regroupe l’agenda par mois, synchronise ses filtres dans l’URL, permet l’export calendrier `.ics`, s’adapte au thème clair/sombre du système et affiche aussi les événements en ligne ainsi que les communautés sans point sur la carte.
 
 ## Démarrage local
 
@@ -17,16 +19,22 @@ python -m http.server 8000 --directory public
 
 Ouvrez [la carte locale](http://localhost:8000). La variable `GEOCODER_CONTACT` permet d’indiquer votre URL de projet ou une adresse de contact dans le User-Agent. Le workflow renseigne l’URL du dépôt automatiquement.
 
-## Collecte, déduplication et publication
+## Sources collectées, CFP et publication
 
-- Le collecteur lit le flux JSON de developers.events, les événements d’À la French (alafrench.org), les sites et agendas des signataires AFUP et les données structurées de dev.events, Luma et Meetup. Les événements partageant un groupe Meetup, un domaine web dédié ou un nom de communauté signataire sont rattachés à l’AFUP, et ceux mentionnant À la French lui sont également rattachés. Sur Luma et Meetup, le périmètre thématique tech et le signal francophone (en ligne et zones multilingues) filtrent le bruit hors sujet. Les annulations, pays hors périmètre francophone et dates périmées sont écartés, et la déduplication fusionne les doublons multi-sources (y compris par aire métropolitaine et plages de dates chevauchantes) en privilégiant l’URL officielle de l’événement.
-- La [Géoplateforme IGN](https://geoservices.ign.fr/geocodage) interroge la Base Adresse Nationale, puis Nominatim sert de repli et couvre les autres pays. Le cache SQLite conserve les géocodages réussis. Le service public Nominatim est interrogé en série, avec au plus quatre requêtes par minute pour la collecte récurrente. Définissez `NOMINATIM_URL` dans l’environnement local ou dans les variables GitHub Actions pour utiliser une instance de votre choix. [Politique d’utilisation de Nominatim](https://operations.osmfoundation.org/policies/nominatim/)
-- Dans GitHub, ouvrez **Settings → Pages**, puis sélectionnez **GitHub Actions** comme source. Le workflow exécute les tests unitaires puis publie le dossier `public` à chaque push sur `main`, lors d’un déclenchement manuel et chaque jour à 05 h UTC, selon la disponibilité de GitHub Actions.
-- Une collecte intégralement vide interrompt le workflow avant publication. Un refus HTTP d’une source n’empêche pas les autres d’alimenter le fichier. Luma ou Meetup peuvent limiter l’accès depuis un environnement CI.
+- **Sources interrogées quotidiennement** :
+  - [developers.events](https://developers.events/) (`all-events.json` + flux ouvert des appels à orateurs `all-cfps.json`)
+  - [Lettre ouverte de l’AFUP](https://lettreouverte.afup.org/) (sites, agendas et liens Luma/Meetup des communautés signataires)
+  - [À la French](https://alafrench.org/) et les conférences fédérées [FOST Paris](https://joinfost.io/events/paris)
+  - [Agenda Tech](https://www.agenda-tech.com/agenda) (conférences et salons tech B2B en France)
+  - [Agenda du Libre](https://www.agendadulibre.org/) (flux JSON public des événements logiciels libres et open source)
+  - [dev.events](https://dev.events/), [Luma](https://luma.com/) et [Meetup](https://www.meetup.com/)
+- **Déduplication & enrichissement** : les événements partageant un groupe Meetup, un domaine web dédié ou un nom de communauté signataire sont rattachés à l’AFUP. La déduplication fusionne les doublons multi-sources (par aire métropolitaine et plages de dates chevauchantes), privilégie l’URL officielle de l’événement, associe les **CFP ouverts** et classe automatiquement les entrées par **thématiques** (`IA`, `Dev`, `Cloud & DevOps`, `Cyber`, `Data`, `Open Source`, `Produit & UX`, `GreenTech`).
+- **Géocodage** : la [Géoplateforme IGN](https://geoservices.ign.fr/geocodage) interroge la Base Adresse Nationale (France hexagonale et DROM), puis Nominatim sert de repli et couvre les autres pays/territoires avec cache SQLite (au plus quatre requêtes par minute vers le service public Nominatim). Définissez `NOMINATIM_URL` pour utiliser une instance dédiée. [Politique d’utilisation de Nominatim](https://operations.osmfoundation.org/policies/nominatim/)
+- **CI/CD** : le workflow GitHub Actions exécute les tests unitaires puis publie le dossier `public` sur GitHub Pages à chaque push sur `main`, lors d’un déclenchement manuel et chaque jour à 05 h UTC. Une collecte intégralement vide interrompt le workflow avant publication.
 
 ## Import dans uMap
 
-Téléchargez `events.geojson` depuis la carte et importez-le au format GeoJSON dans [uMap France](https://umap.openstreetmap.fr/). Pour lire les mises à jour du fichier hébergé, configurez l’URL publique de `events.geojson` dans les données distantes, sélectionnez le format GeoJSON et activez **Dynamique**. Seules les entités géolocalisées peuvent être représentées sur la carte uMap. Les entrées sans point restent dans le fichier et dans la liste web.
+Téléchargez `events.geojson` depuis la carte et importez-le au format GeoJSON dans [uMap France](https://umap.openstreetmap.fr/). Pour lire les mises à jour du fichier hébergé, configurez l’URL publique de `events.geojson` dans les données distantes, sélectionnez le format GeoJSON et activez **Dynamique**. Seules les entités géolocalisées peuvent être représentées sur la carte uMap ; les entrées sans point restent dans le fichier et dans la liste web.
 
 ## Licences et confidentialité
 

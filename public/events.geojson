@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated_at": "2026-11-27T07:50:12.876671+00:00",
-    "total": 202
+    "generated_at": "2026-11-29T08:02:28.678542+00:00",
+    "total": 330
   },
   "features": [
     {
@@ -10,100 +10,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.347,
-          48.859
+          -1.68365,
+          48.1109
         ]
       },
       "properties": {
-        "name": "Compute! Paris 2026",
-        "url": "https://compute.events/paris2026/venue.html",
-        "extra_urls": [],
-        "start_date": "2026-11-25",
-        "end_date": "2026-11-27",
-        "city": "Paris",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.56981,
-          45.50318
-        ]
-      },
-      "properties": {
-        "name": "Conférence /dev/mtl 2026",
-        "url": "https://www.dev-mtl.ca/",
+        "name": "Agile Rennes 2026",
+        "url": "https://www.agilerennes.org/",
         "extra_urls": [
-          "https://dev.events/conferences/conference-dev-mtl-2026-98nfur1e"
+          "https://www.billetweb.fr/adhesion-agile-rennes-2026",
+          "https://www.billetweb.fr/open-forum-agile-rennes-2026",
+          "https://dev.events/conferences/agile-rennes-647qwaj7"
         ],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Montréal",
-        "country": "Canada",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "dev.events",
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          3.95196,
-          50.45496
-        ]
-      },
-      "properties": {
-        "name": "DevFest Belgium",
-        "url": "https://devfest-belgium.be",
-        "extra_urls": [
-          "https://dev.events/conferences/dev-fest-belgium-ow1iwfu"
-        ],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Mons",
-        "country": "Belgique",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "dev.events",
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          2.347,
-          48.859
-        ]
-      },
-      "properties": {
-        "name": "DevFest Paris 2026",
-        "url": "https://devfest.gdgparis.fr/",
-        "extra_urls": [
-          "https://www.meetup.com/fr-FR/gdg-paris/events/316006107/",
-          "https://www.meetup.com/fr-FR/gdg-paris/",
-          "https://dev.events/conferences/dev-fest-paris-2026-qko0tfdl",
-          "https://dev.events/conferences/dev-fest-paris-2026-p3tpnujc"
-        ],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Paris",
+        "start_date": "2026-01-07",
+        "end_date": "2026-12-30",
+        "city": "Rennes",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": true,
@@ -111,145 +32,13 @@
           "afup_lettre_ouverte",
           "dev.events",
           "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          3.04539,
-          50.63095
-        ]
-      },
-      "properties": {
-        "name": "Journée Portes Ouvertes Au Wagon Lille",
-        "url": "https://www.meetup.com/le-wagon-lille-coding-station/events/317466420/",
-        "extra_urls": [],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Lille",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "meetup"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -1.55533,
-          47.23937
-        ]
-      },
-      "properties": {
-        "name": "Journée Portes Ouvertes au Wagon Nantes",
-        "url": "https://www.meetup.com/le-wagon-nantes-coding-bootcamp/events/317469615/",
-        "extra_urls": [],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Nantes",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "meetup"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -17.44794,
-          14.69342
-        ]
-      },
-      "properties": {
-        "name": "PyCon Senegambia Dakar 2026",
-        "url": "https://dev.events/conferences/py-con-senegambia-dakar-2026-aci0vgxb",
-        "extra_urls": [],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-28",
-        "city": "Dakar",
-        "country": "Sénégal",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "dev.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          1.4338,
-          43.60408
-        ]
-      },
-      "properties": {
-        "name": "Vernissage de l’exposition photo « Portraits de femmes » par le Collectif DR",
-        "url": "https://www.meetup.com/meetup-harrycow-coworking-toulouse/events/316995009/",
-        "extra_urls": [],
-        "start_date": "2026-11-27",
-        "end_date": "2026-11-27",
-        "city": "Toulouse",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "meetup"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": null,
-      "properties": {
-        "name": "AI for Developers: Productivity, Building, and Dev Setup",
-        "url": "https://www.meetup.com/the-ubuntu-techhive-north-america/events/316847250/",
-        "extra_urls": [],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "En ligne",
-        "country": "",
-        "is_online": true,
-        "is_afup_signatory": false,
-        "sources": [
-          "meetup"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -5.2776,
-          6.82001
-        ]
-      },
-      "properties": {
-        "name": "DevFest",
-        "url": "https://gdg.community.dev/events/details/google-gdg-cocody-presents-devfest-lepicentre-mondial-de-linnovation-tech-et-communautaire/",
-        "extra_urls": [],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Yamoussoukro",
-        "country": "Côte d’Ivoire",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "developers.events"
-        ]
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -273,7 +62,12 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -281,125 +75,65 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -5.2776,
-          6.82001
+          3.26122,
+          50.4648
         ]
       },
       "properties": {
-        "name": "DEVFEST CLOUD ABIDJAN 2026",
-        "url": "https://gdg.community.dev/events/details/google-gdg-cloud-abidjan-presents-devfest-cloud-abidjan-2026/",
+        "name": "Salon Robotik 8.0",
+        "url": "https://semainedunumerique-pevelecarembault.qomon.org/fr/",
         "extra_urls": [
-          "https://dev.events/conferences/devfest-cloud-abidjan-2026-jcn-bxdj"
+          "https://www.agendadulibre.org/events/36926"
         ],
         "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Yamoussoukro",
-        "country": "Côte d’Ivoire",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "dev.events",
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -5.2776,
-          6.82001
-        ]
-      },
-      "properties": {
-        "name": "DevFest Côte d'Ivoire 2026 (Yamoussoukro)",
-        "url": "https://gdg.community.dev/events/details/google-gdg-yamoussoukro-presents-devfest-cote-divoire-2026-yamoussoukro/",
-        "extra_urls": [],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Yamoussoukro",
-        "country": "Côte d’Ivoire",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -17.44794,
-          14.69342
-        ]
-      },
-      "properties": {
-        "name": "DevFest Dakar 2026",
-        "url": "https://gdg.community.dev/events/details/google-gdg-dakar-presents-devfest-dakar-2026-build-the-future-with-ai/",
-        "extra_urls": [
-          "https://dev.events/conferences/dev-fest-dakar-2026-gueeyqzr"
-        ],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Dakar",
-        "country": "Sénégal",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "dev.events",
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          9.7062,
-          4.04294
-        ]
-      },
-      "properties": {
-        "name": "Devfest Douala 2026",
-        "url": "https://devfest.gdgdouala.org",
-        "extra_urls": [],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Douala",
-        "country": "Cameroun",
-        "is_online": false,
-        "is_afup_signatory": false,
-        "sources": [
-          "developers.events"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          2.347,
-          48.859
-        ]
-      },
-      "properties": {
-        "name": "🎄 Spécial XMAS | Offline Crafts Club : Advent Calendar ✂️",
-        "url": "https://luma.com/behe06i7",
-        "extra_urls": [],
-        "start_date": "2026-11-28",
-        "end_date": "2026-11-28",
-        "city": "Paris",
+        "end_date": "2026-11-29",
+        "city": "Orchies",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
-          "luma"
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss",
+          "greentech",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.0556,
+          49.25095
         ]
+      },
+      "properties": {
+        "name": "14ème Congrès du CESIN",
+        "url": "https://www.agenda-tech.com/events/cesin-congres-cybersecurite-reims-2026",
+        "extra_urls": [
+          "https://cesin.fr"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-01",
+        "city": "Reims",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -417,6 +151,8 @@
         "extra_urls": [
           "https://dev.events/conferences/apidays-paris-7xk3zi-c",
           "https://www.apidays.global/paris",
+          "https://apidays.global/events/paris",
+          "https://www.agenda-tech.com/events/apidays-paris-2026",
           "https://dev.events/conferences/apidays-paris-i1tmdbpu"
         ],
         "start_date": "2026-11-30",
@@ -427,9 +163,187 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events",
-          "developers.events"
+          "developers.events",
+          "fost"
+        ],
+        "topics": [
+          "dev",
+          "ia",
+          "produit"
+        ],
+        "cfp_url": "https://apidays.typeform.com/to/ILJeAaV8",
+        "cfp_end_date": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "Build It Summit 2026",
+        "url": "https://builditsummit.com",
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/build-it-summit-2026",
+          "https://builditsummit.com/",
+          "https://dev.events/conferences/build-it-summit-k66lx1xj"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com",
+          "dev.events",
+          "developers.events",
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "dev",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Ce que l'IA pense de nous: repenser le commerce à travers la psychologie humaine - Tech for Retail Attitude x CNRS x L'Oréal",
+        "url": "https://luma.com/0q42mxlz",
+        "extra_urls": [],
+        "start_date": "2026-11-30",
+        "end_date": "2026-11-30",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "luma"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Cloud Native AI Summit Paris 2026",
+        "url": "https://www.cloudnative.ai/events/paris",
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/cloud-native-ai-summit-paris-2026",
+          "https://www.cloudnative.ai/"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agenda-tech.com",
+          "developers.events",
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "GenerationAI Conference Paris",
+        "url": "https://paris.generationaiconf.com/",
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/generationai-conference-paris-2026",
+          "https://www.generationaiconf.com/events/paris"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-03",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agenda-tech.com",
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "GitHub Universe on the Road – Paris 2026",
+        "url": "https://www.agenda-tech.com/events/github-universe-on-the-road-paris-2026",
+        "extra_urls": [
+          "https://githubuniverse.com/on-the-road"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-11-30",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -453,7 +367,72 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Mapathon en ligne 2026-2027 par CartONG",
+        "url": "https://www.cartong.org",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36783"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-11-30",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.39511,
+          45.4572
         ]
+      },
+      "properties": {
+        "name": "OpenStreetMap, rencontre Saint-Étienne et sud Loire",
+        "url": "https://wiki.openstreetmap.org/wiki/Saint-%C3%89tienne",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36930",
+          "https://www.openstreetmap.org/"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-11-30",
+        "city": "Saint-Étienne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -466,9 +445,11 @@
         ]
       },
       "properties": {
-        "name": "Tech.Rocks Summit",
-        "url": "https://dev.events/conferences/tech-rocks-summit-aaxn2xuq",
-        "extra_urls": [],
+        "name": "Tech for Retail",
+        "url": "https://www.agenda-tech.com/events/european-tech-for-retail-exhibition-2026",
+        "extra_urls": [
+          "https://www.techforretail.com/"
+        ],
         "start_date": "2026-11-30",
         "end_date": "2026-12-01",
         "city": "Paris",
@@ -476,8 +457,48 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
-          "dev.events"
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Tech.Rocks Summit 2026",
+        "url": "https://events.tech.rocks/e/tech-rocks-summit-2026/fr",
+        "extra_urls": [
+          "https://dev.events/conferences/tech-rocks-summit-aaxn2xuq",
+          "https://www.agenda-tech.com/events/tech-rocks-summit-2026"
+        ],
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-01",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com",
+          "dev.events"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -504,7 +525,39 @@
         "sources": [
           "afup_lettre_ouverte",
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "[En ligne] Coding Dojo du Midi : Mars Rover",
+        "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/events/317563478/",
+        "extra_urls": [
+          "https://www.meetup.com/fr-fr/software-craftsmanship-lyon/"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -528,7 +581,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -541,21 +601,84 @@
         ]
       },
       "properties": {
-        "name": "Build It Summit",
-        "url": "https://builditsummit.com",
+        "name": "AI Data Leaders Summit",
+        "url": "https://www.agenda-tech.com/events/ai-data-leaders-summit-2026",
         "extra_urls": [
-          "https://dev.events/conferences/build-it-summit-k66lx1xj"
+          "https://ai-data-leaders-summit.com/"
         ],
         "start_date": "2026-12-01",
-        "end_date": "2026-12-03",
+        "end_date": "2026-12-01",
         "city": "Paris",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
-          "dev.events",
-          "developers.events"
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "API Standards Conference",
+        "url": "https://api-standards.joinfost.io/",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "APIOps Conference",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/apiops-conference",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -569,9 +692,8 @@
       },
       "properties": {
         "name": "Cloud Native AI Summit - EUROPE 2026",
-        "url": "https://www.cloudnative.ai/events/paris",
+        "url": "https://dev.events/conferences/cloud-native-ai-summit-europe-2026-vdg-ebb1",
         "extra_urls": [
-          "https://dev.events/conferences/cloud-native-ai-summit-europe-2026-vdg-ebb1",
           "https://dev.events/conferences/cloud-native-ai-summit-europe-tciiulfr"
         ],
         "start_date": "2026-12-01",
@@ -579,12 +701,79 @@
         "city": "Paris",
         "country": "France",
         "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "dev.events"
+        ],
+        "topics": [
+          "ia",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Commons AI Conference",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/commons-ai-conference",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "oss",
+          "greentech"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "ContextCon and MCP Summit",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/contextcon-and-mcp-summit",
+        "extra_urls": [
+          "https://contextcon.org/"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
-          "dev.events",
-          "developers.events"
-        ]
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -608,7 +797,138 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.58788,
+          44.85194
         ]
+      },
+      "properties": {
+        "name": "Dev With AI Meetup #24 @ Mirakl [Bordeaux]",
+        "url": "https://devw.ai/",
+        "extra_urls": [
+          "https://luma.com/dm24",
+          "https://luma.com/dm25"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Bordeaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Digital Resilience Europe",
+        "url": "https://digitalresilienceeurope.org/",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "fost"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Disrupt AI by IT for Business",
+        "url": "https://disrupt-ai.io/",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Drupal AI Summit",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/drupal-ai-summit",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -632,7 +952,130 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "Exec on AI",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/exec-on-ai",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Exec On AI- the executive perspective on AI Transformation",
+        "url": "https://www.agenda-tech.com/events/exec-on-ai-the-executive-perspective-on-ai-transformation",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "French Proxmox Community Day",
+        "url": "https://www.frenchpmxday.com/",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Green IO Paris",
+        "url": "https://greenio.tech/conference/23/paris-2026-december",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "greentech"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -656,7 +1099,41 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "La Matinale by IT for Business",
+        "url": "https://lesmatinales.itforbusiness.fr/?matinale=03-decembre-2026",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -680,7 +1157,72 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "Les Rencontres de la DSI by IT for Business",
+        "url": "https://dsidelannee.fr/rencontresdsi.html",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Paired Summit",
+        "url": "https://pairedsummit.org/",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -704,7 +1246,42 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "PauseIA Conference",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/pauseia-conference-paris-2026",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -728,7 +1305,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -752,7 +1336,134 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "cyber",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "ServiceNow World Forum Paris 2026",
+        "url": "https://www.agenda-tech.com/events/servicenow-world-forum-paris-2026",
+        "extra_urls": [
+          "https://www.servicenow.com/events/world-forum/paris.html"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Société : quel changement ne voyons-nous pas venir ?",
+        "url": "https://www.eventbrite.fr/e/societe-quel-changement-ne-voyons-nous-pas-venir-tickets-2005222371091",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Standup Comedy in English : Green Light in Paris",
+        "url": "https://www.eventbrite.fr/e/standup-comedy-in-english-green-light-in-paris-tickets-1995716996259",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "SUPERstack",
+        "url": "https://super-stack.eu/events/fost26",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -770,7 +1481,136 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "TrusTech",
+        "url": "https://www.agenda-tech.com/events/trustech-2026",
+        "extra_urls": [
+          "https://www.trustech-event.com/en"
+        ],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-03",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Women in AI Forum",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/women-in-ai-awards",
+        "extra_urls": [],
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Adopt AI 2026 – Grand Palais",
+        "url": "https://www.agenda-tech.com/events/adopt-ai-grand-palais-2026",
+        "extra_urls": [
+          "https://adoptai.artefact.com/"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-03",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.01656,
+          43.62734
+        ]
+      },
+      "properties": {
+        "name": "Azur Tech Winter",
+        "url": "https://www.agenda-tech.com/events/azur-tech-winter-sophia-antipolis-2026",
+        "extra_urls": [
+          "https://conference-hall.io/azur-tech-winter-2026-sophia-antipolis"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Valbonne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -794,7 +1634,42 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "Conférence des Technoréalistes",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/conference-des-technorealistes-paris-2026",
+        "extra_urls": [],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -807,18 +1682,83 @@
         ]
       },
       "properties": {
-        "name": "Digital Resilience Europe",
-        "url": "https://digitalresilienceeurope.org/",
-        "extra_urls": [],
+        "name": "Educatech Expo",
+        "url": "https://www.agenda-tech.com/events/educatech-expo-paris-2026",
+        "extra_urls": [
+          "https://www.educatech-expo.com/"
+        ],
         "start_date": "2026-12-02",
-        "end_date": "2026-12-03",
+        "end_date": "2026-12-04",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Faut-il passer à une VIe République ?",
+        "url": "https://www.eventbrite.fr/e/faut-il-passer-a-une-vie-republique-tickets-2005222362064",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
         "city": "Paris",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "L'expérience Mirokaï - Musée Robotique et IA",
+        "url": "https://www.eventbrite.fr/e/lexperience-mirokai-musee-robotique-et-ia-tickets-2000576229356",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -842,7 +1782,98 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "Les Rencontres de la DSI 2026",
+        "url": "https://www.agenda-tech.com/events/rencontres-de-la-dsi-2026",
+        "extra_urls": [
+          "https://www.dsidelannee.fr/rencontresdsi.html"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Logiciels Libres en Auto-édition",
+        "url": "https://www.agendadulibre.org/events/36182",
+        "extra_urls": [],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Marketing Reset",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/marketing-reset",
+        "extra_urls": [],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -866,7 +1897,44 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
         ]
+      },
+      "properties": {
+        "name": "OpenLLM Europe",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/openllm-europe",
+        "extra_urls": [],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -890,7 +1958,130 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "She Connects: Paris Networking Evening, by Femme Palette",
+        "url": "https://www.eventbrite.co.uk/e/she-connects-paris-networking-evening-by-femme-palette-tickets-2005039452978",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "ShiftAI by HubfranceIA",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/shift-ai-paris",
+        "extra_urls": [],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Webinaire: Logiciel Paheko (Questions Réponses)",
+        "url": "https://paheko.cloud/webinaires",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36825"
+        ],
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-02",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "cloud",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.58788,
+          44.85194
+        ]
+      },
+      "properties": {
+        "name": "[Flupa Bordeaux]  Réouverture de flupa Bordeaux",
+        "url": "https://www.eventbrite.fr/e/flupa-bordeaux-reouverture-de-flupa-bordeaux-tickets-2004487736780",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Bordeaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -915,8 +2106,16 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
-          "alafrench"
-        ]
+          "alafrench",
+          "fost"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -940,7 +2139,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -964,7 +2170,13 @@
         "is_afup_signatory": false,
         "sources": [
           "luma"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -988,7 +2200,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1012,7 +2231,12 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1030,7 +2254,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1057,7 +2288,160 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.10094,
+          50.67684
         ]
+      },
+      "properties": {
+        "name": "Digital Class Operations + Production Temps Réel - Lille",
+        "url": "https://www.agenda-tech.com/events/digital-class-operations-real-time-production-2026",
+        "extra_urls": [
+          "https://production-temps-reel.com/lille/"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Marcq-en-Barœul",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Europe API Conference",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/europe-api-conference",
+        "extra_urls": [],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Excellence Sprint Cyber",
+        "url": "https://www.agenda-tech.com/events/excellence-sprint-cyber-paris-2026",
+        "extra_urls": [
+          "https://alliancy.fr/communaute/evenements/2026/11/17/611369cd-1a98-4dcc-acc5-38ac5e09892a"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.68365,
+          48.1109
+        ]
+      },
+      "properties": {
+        "name": "Imagine Summit",
+        "url": "https://www.agenda-tech.com/events/imagine-summit-2026",
+        "extra_urls": [
+          "https://www.imagine-summit.tech/"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Rennes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "Karate Labs User Conference",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/karatellabs-user-conference",
+        "extra_urls": [],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1081,7 +2465,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1105,7 +2496,107 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.32051,
+          48.8153
         ]
+      },
+      "properties": {
+        "name": "Rencontre contributeurs OpenStreetMap Sud de Paris",
+        "url": "https://forum.openstreetmap.fr/c/regions/ile-de-france/32",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/35865"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Montrouge",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.55926,
+          47.4631
+        ]
+      },
+      "properties": {
+        "name": "Rencontre mensuelle OpenStreetMap",
+        "url": "https://wiki.openstreetmap.org/wiki/Angers",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/33875",
+          "https://www.openstreetmap.org/"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Angers",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2372,
+          48.88416
+        ]
+      },
+      "properties": {
+        "name": "République des Cartes",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/la-republique-des-cartes",
+        "extra_urls": [],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1129,7 +2620,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1153,7 +2651,14 @@
         "is_afup_signatory": false,
         "sources": [
           "luma"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1161,23 +2666,28 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.58788,
-          44.85194
+          7.25531,
+          43.71273
         ]
       },
       "properties": {
-        "name": "Session d’information : Intégrez la Data, le Code et l’IA dans votre métier",
-        "url": "https://www.meetup.com/le-wagon-bordeaux-coding-station-bootcamp/events/317100916/",
-        "extra_urls": [],
+        "name": "Shake, Mix & Sip: Cocktail Making Class in Old Town Nice",
+        "url": "https://www.eventbrite.fr/e/shake-mix-sip-cocktail-making-class-in-old-town-nice-tickets-2004293729499",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
         "start_date": "2026-12-03",
         "end_date": "2026-12-03",
-        "city": "Bordeaux",
+        "city": "Nice",
         "country": "France",
         "is_online": false,
-        "is_afup_signatory": false,
+        "is_afup_signatory": true,
         "sources": [
-          "meetup"
-        ]
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1201,7 +2711,46 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.46629,
+          46.32723
         ]
+      },
+      "properties": {
+        "name": "Sous le capot de l'IA : Ce que les agents IA changent dans nos pratiques UX",
+        "url": "https://www.eventbrite.co.nz/e/billets-sous-le-capot-de-lia-ce-que-les-agents-ia-changent-dans-nos-pratiques-ux-2005290457740",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Niort",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1225,7 +2774,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "cyber",
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1233,28 +2789,90 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -1.68365,
-          48.1109
+          2.2372,
+          48.88416
         ]
       },
       "properties": {
-        "name": "Agile Rennes",
-        "url": "https://www.agilerennes.org/",
+        "name": "Workplace Europe",
+        "url": "https://portal.joinfost.io/event/future-of-software-technologies-paris-2026/5e27c773-7fa8-4169-b6a7-93494701212a/workplace-europe",
+        "extra_urls": [],
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-03",
+        "city": "Puteaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "fost"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.04539,
+          50.63095
+        ]
+      },
+      "properties": {
+        "name": "[FLUPA Lille] REX IA et recherche utilisateur",
+        "url": "https://www.eventbrite.fr/e/flupa-lille-rex-ia-et-recherche-utilisateur-tickets-2005026482182",
         "extra_urls": [
-          "https://www.billetweb.fr/open-forum-agile-rennes-2026",
-          "https://dev.events/conferences/agile-rennes-647qwaj7"
+          "https://flupa.eu/"
         ],
         "start_date": "2026-12-04",
         "end_date": "2026-12-04",
-        "city": "Rennes",
+        "city": "Lille",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": true,
         "sources": [
-          "afup_lettre_ouverte",
-          "dev.events",
-          "developers.events"
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.40117,
+          43.3099
         ]
+      },
+      "properties": {
+        "name": "Apéro mensuel Aïolibre spécial fête « 30 ans de l'April »",
+        "url": "https://aiolibre.org",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36965"
+        ],
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-04",
+        "city": "Marseille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1278,7 +2896,13 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1293,7 +2917,10 @@
       "properties": {
         "name": "DevFest Dijon 2026",
         "url": "https://devfest.developers-group-dijon.fr/",
-        "extra_urls": [],
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/devfest-dijon-2026",
+          "https://developers-group-dijon.fr/"
+        ],
         "start_date": "2026-12-04",
         "end_date": "2026-12-04",
         "city": "Dijon",
@@ -1301,8 +2928,14 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1317,7 +2950,9 @@
       "properties": {
         "name": "DevFest Lyon 2026",
         "url": "https://devfest.gdglyon.com/",
-        "extra_urls": [],
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/devfest-lyon-2026"
+        ],
         "start_date": "2026-12-04",
         "end_date": "2026-12-04",
         "city": "Lyon",
@@ -1325,8 +2960,45 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "developers.events"
+        ],
+        "topics": [
+          "cloud",
+          "dev",
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Paris Toxin x MICS 2026",
+        "url": "https://www.eventbrite.fr/e/billets-paris-toxin-x-mics-2026-1980960933478",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-05",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1353,7 +3025,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1377,7 +3054,43 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.0409,
+          48.8096
         ]
+      },
+      "properties": {
+        "name": "Conférence Fuite de données et RGPD",
+        "url": "https://root66.net",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36629"
+        ],
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-05",
+        "city": "Fontenay-le-Fleury",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1391,8 +3104,10 @@
       },
       "properties": {
         "name": "DevFest Aix 2026",
-        "url": "https://dev.events/conferences/dev-fest-aix-2026-8c9fb77r",
-        "extra_urls": [],
+        "url": "https://www.agenda-tech.com/events/devfest-aix-2026",
+        "extra_urls": [
+          "https://dev.events/conferences/dev-fest-aix-2026-8c9fb77r"
+        ],
         "start_date": "2026-12-05",
         "end_date": "2026-12-06",
         "city": "Aix-en-Provence",
@@ -1400,8 +3115,45 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "dev.events"
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.405,
+          43.282
         ]
+      },
+      "properties": {
+        "name": "Foodies + New Friends: Marseille | Benefit for MAGRA Foundation",
+        "url": "https://www.eventbrite.com/e/foodies-new-friends-marseille-benefit-for-magra-foundation-tickets-2001691429951",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-05",
+        "city": "Marseille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1425,7 +3177,43 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.55533,
+          47.23937
         ]
+      },
+      "properties": {
+        "name": "HYROX by UCPA GAMES",
+        "url": "https://www.eventbrite.com/e/billets-hyrox-by-ucpa-games-2004429548738",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-06",
+        "city": "Nantes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1449,7 +3237,110 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Data + AI World Tour Paris 2026",
+        "url": "https://www.agenda-tech.com/events/data-ai-world-tour-paris-2026",
+        "extra_urls": [
+          "https://www.databricks.com/dataaisummit/worldtour"
+        ],
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-07",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.07306,
+          49.35464
+        ]
+      },
+      "properties": {
+        "name": "Disruptiv'Summit 2026",
+        "url": "https://www.agenda-tech.com/events/disruptiv-summit-2026",
+        "extra_urls": [
+          "https://www.republikgroup.com/e/disruptiv-summit-122026"
+        ],
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-08",
+        "city": "Deauville",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.69201,
+          47.3831
+        ]
+      },
+      "properties": {
+        "name": "Rencontre locale OpenStreetMap",
+        "url": "https://forum.openstreetmap.fr/t/lu-7-12-26-tours-rencontre-locale-de-decembre-2026/48501",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36945"
+        ],
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-07",
+        "city": "Tours",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1473,7 +3364,73 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.58788,
+          44.85194
         ]
+      },
+      "properties": {
+        "name": "Ce que la tech change au fundraising, et ce qu’elle ne remplacera jamais",
+        "url": "https://www.meetup.com/le-wagon-bordeaux-coding-station-bootcamp/events/317394054/",
+        "extra_urls": [],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-08",
+        "city": "Bordeaux",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Dev With AI Meetup #26 @ WeScale [Paris]",
+        "url": "https://luma.com/dm26",
+        "extra_urls": [
+          "https://devw.ai/"
+        ],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-08",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1497,7 +3454,14 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1521,7 +3485,76 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "NeurIPS 2026 – Paris (Satellite)",
+        "url": "https://www.agenda-tech.com/events/neurips-2026-paris-satellite",
+        "extra_urls": [
+          "https://neurips.cc/Conferences/2026"
+        ],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-12",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Nextcloud Enterprise Day Paris 2026",
+        "url": "https://www.agenda-tech.com/events/nextcloud-enterprise-day-paris-2026",
+        "extra_urls": [
+          "https://nextcloud.com/fr/nextcloud-enterprise-day-paris-2025/"
+        ],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-08",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1545,7 +3578,41 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "PARIS City Ladies Networking December Meeting",
+        "url": "https://www.eventbrite.co.uk/e/paris-city-ladies-networking-december-meeting-tickets-2003643580887",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-08",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1569,7 +3636,45 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.361,
+          48.79347
         ]
+      },
+      "properties": {
+        "name": "Power Platform French Summit 2026",
+        "url": "https://www.agenda-tech.com/events/power-platform-french-summit-paris-2026",
+        "extra_urls": [
+          "https://www.powerplatformfrenchsummit.com/"
+        ],
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-09",
+        "city": "Villejuif",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1593,7 +3698,12 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1620,7 +3730,13 @@
         "sources": [
           "afup_lettre_ouverte",
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1638,7 +3754,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1662,7 +3785,13 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1678,7 +3807,8 @@
         "name": "[Présentiel] Coding dojo du soir : Secret kata",
         "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/events/317563479/",
         "extra_urls": [
-          "https://www.meetup.com/fr-fr/software-craftsmanship-lyon/"
+          "https://www.meetup.com/fr-fr/software-craftsmanship-lyon/",
+          "https://www.meetup.com/software-craftsmanship-lyon/events/317563479/"
         ],
         "start_date": "2026-12-09",
         "end_date": "2026-12-09",
@@ -1687,8 +3817,14 @@
         "is_online": false,
         "is_afup_signatory": true,
         "sources": [
-          "afup_lettre_ouverte"
-        ]
+          "afup_lettre_ouverte",
+          "meetup"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1712,7 +3848,12 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1728,7 +3869,9 @@
         "name": "DevOps REX 2026",
         "url": "https://www.devopsrex.fr/",
         "extra_urls": [
-          "https://dev.events/conferences/dev-ops-rex-oopvczio"
+          "https://dev.events/conferences/dev-ops-rex-oopvczio",
+          "https://www.agenda-tech.com/events/devops-rex-2026",
+          "https://www.devopsrex.fr"
         ],
         "start_date": "2026-12-09",
         "end_date": "2026-12-10",
@@ -1737,9 +3880,45 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.10094,
+          50.67684
         ]
+      },
+      "properties": {
+        "name": "Energy Class + Building Class - Lille",
+        "url": "https://www.agenda-tech.com/events/the-one-to-one-day-2026",
+        "extra_urls": [
+          "https://energy-class.com/lille"
+        ],
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-09",
+        "city": "Marcq-en-Barœul",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1763,7 +3942,43 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.06213,
+          14.64782
         ]
+      },
+      "properties": {
+        "name": "Maintenance, reconditionnement, DaaS",
+        "url": "https://www.agenda-tech.com/events/maintenance-reconditionnement-daas-2026",
+        "extra_urls": [
+          "https://matinales.channelnews.fr/matinale9-decembre-2026/"
+        ],
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-09",
+        "city": "France",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1779,6 +3994,8 @@
         "name": "Open Source Experience 2026",
         "url": "https://www.opensource-experience.com/",
         "extra_urls": [
+          "https://www.agenda-tech.com/events/open-source-experience-2026",
+          "https://www.opensource-experience.com",
           "https://dev.events/conferences/open-source-experience-2026-p-ntdtj5"
         ],
         "start_date": "2026-12-09",
@@ -1788,9 +4005,15 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1814,7 +4037,43 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "[Flupa Paris] Apéro de fin d'année",
+        "url": "https://www.eventbrite.fr/e/billets-flupa-paris-apero-de-fin-dannee-2004763472513",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-10",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1838,7 +4097,13 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cyber",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1862,7 +4127,43 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.4338,
+          43.60408
         ]
+      },
+      "properties": {
+        "name": "Future Intelligence",
+        "url": "https://www.agenda-tech.com/events/future-intelligence-2026",
+        "extra_urls": [
+          "https://www.advbe.com"
+        ],
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-10",
+        "city": "Toulouse",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1875,12 +4176,14 @@
         ]
       },
       "properties": {
-        "name": "KCD Provence",
+        "name": "KCD Provence 2026 – Kubernetes Community Days",
         "url": "https://cloudnative-provence.fr/",
         "extra_urls": [
           "https://cloudnative-provence.fr/fr/",
           "https://dev.events/conferences/kcd-provence-eyhzpa6i",
-          "https://dev.events/conferences/kcd-provence-d46jm-a8"
+          "https://dev.events/conferences/kcd-provence-d46jm-a8",
+          "https://www.agenda-tech.com/events/kcd-provence-2026",
+          "https://cloudnative-provence.fr/fr"
         ],
         "start_date": "2026-12-10",
         "end_date": "2026-12-10",
@@ -1890,9 +4193,17 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cloud",
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1916,7 +4227,12 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1940,7 +4256,158 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Sécuriser les agents de codes",
+        "url": "https://www.meetup.com/theproductcrew/events/317591065/",
+        "extra_urls": [],
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-10",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Trouver votre première mission comme Manager de Transition",
+        "url": "https://www.eventbrite.fr/e/trouver-votre-premiere-mission-comme-manager-de-transition-tickets-2004655148513",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-10",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Votre IA est-elle vraiment sous contrôle ? Matinée SFEIR x Google Cloud",
+        "url": "https://www.agenda-tech.com/events/votre-ia-est-elle-vraiment-sous-controle-matinee-sfeir-x-google-cloud-le-10-dece",
+        "extra_urls": [
+          "https://www.sfeir.com/actualites/evenements/sfeir-google-ia-sous-controle-paris/"
+        ],
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-10",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Atelier créatif : découverte Linogravure",
+        "url": "https://www.eventbrite.fr/e/atelier-creatif-decouverte-linogravure-tickets-2003977854709",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-11",
+        "end_date": "2026-12-11",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.01656,
+          43.62734
+        ]
+      },
+      "properties": {
+        "name": "Chilli No. 5 - 80s Après-Ski Christmas Party",
+        "url": "https://www.eventbrite.fr/e/chilli-no-5-80s-apres-ski-christmas-party-tickets-2003302897895",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-11",
+        "end_date": "2026-12-11",
+        "city": "Valbonne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1964,7 +4431,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -1988,7 +4462,13 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2012,7 +4492,10 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2036,7 +4519,12 @@
         "is_afup_signatory": false,
         "sources": [
           "luma"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2063,7 +4551,41 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.40538,
+          48.88414
         ]
+      },
+      "properties": {
+        "name": "Café Mix - Ateliers DJ créatifs",
+        "url": "https://www.eventbrite.fr/e/billets-cafe-mix-ateliers-dj-creatifs-1991412489363",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-12",
+        "city": "Le Pré-Saint-Gervais",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2078,7 +4600,9 @@
       "properties": {
         "name": "DevFest Kenitra 2026",
         "url": "https://gdg.community.dev/events/details/google-gdg-kenitra-presents-devfest-kenitra-2026/",
-        "extra_urls": [],
+        "extra_urls": [
+          "https://dev.events/conferences/dev-fest-kenitra-2026-12vu0ycp"
+        ],
         "start_date": "2026-12-12",
         "end_date": "2026-12-12",
         "city": "Kénitra",
@@ -2086,8 +4610,76 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "cloud",
+          "oss",
+          "dev"
+        ],
+        "cfp_url": "https://sessionize.com/devfest-kenitra-2026",
+        "cfp_end_date": "2026-12-02"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.51116,
+          48.9989
         ]
+      },
+      "properties": {
+        "name": "Global Conference on Marketing, Innovation, and Branding (GCMIB - 2026)",
+        "url": "https://www.eventbrite.com/e/global-conference-on-marketing-innovation-and-branding-gcmib-2026-tickets-2004003191492",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-12",
+        "city": "Roissy-en-France",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "CTO de Lyon - Atelier de co-développement",
+        "url": "https://cto-de-lyon.fr/",
+        "extra_urls": [
+          "https://luma.com/9lcwo8hb"
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-14",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2111,7 +4703,14 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2137,7 +4736,42 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.48167,
+          43.4961
         ]
+      },
+      "properties": {
+        "name": "Rencontre Mapadour",
+        "url": "https://www.agendadulibre.org/events/36931",
+        "extra_urls": [],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-14",
+        "city": "Bayonne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2165,7 +4799,12 @@
         "sources": [
           "afup_lettre_ouverte",
           "meetup"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2189,7 +4828,45 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
         ]
+      },
+      "properties": {
+        "name": "Data & IA à Lyon : projets, blocages et retours terrain — Table ronde",
+        "url": "https://www.meetup.com/lyondatascience/events/316566053/",
+        "extra_urls": [],
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-15",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2213,7 +4890,13 @@
         "is_afup_signatory": false,
         "sources": [
           "meetup"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2226,18 +4909,118 @@
         ]
       },
       "properties": {
-        "name": "Serverless & IA : Du code assisté aux APIs managées",
-        "url": "https://www.meetup.com/aws-lyon-amazon-web-services-user-group/events/317483835/",
+        "name": "Human Talks x Software crafters - spéciale random lightning",
+        "url": "https://www.meetup.com/humantalks-lyon/events/317581223/",
         "extra_urls": [],
-        "start_date": "2026-12-16",
-        "end_date": "2026-12-16",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-15",
         "city": "Lyon",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
           "meetup"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.85892,
+          45.7624
         ]
+      },
+      "properties": {
+        "name": "OpenStreetMap, rencontre mensuelle",
+        "url": "https://wiki.openstreetmap.org/wiki/FR:Lyon",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36030",
+          "https://www.openstreetmap.org/"
+        ],
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-15",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "Serverless & IA : Go vs Python et Helpdesk automatisé",
+        "url": "https://www.meetup.com/aws-lyon-amazon-web-services-user-group/events/317483835/",
+        "extra_urls": [],
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-15",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "CTO de Lyon - Déjeuner de Noël",
+        "url": "https://cto-de-lyon.fr/",
+        "extra_urls": [
+          "https://luma.com/lsv55uc9"
+        ],
+        "start_date": "2026-12-16",
+        "end_date": "2026-12-16",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2261,7 +5044,161 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.4338,
+          43.60408
         ]
+      },
+      "properties": {
+        "name": "Assemblée Générale : Bilan 2026 & Élection du Bureau & Présentation projet/idée",
+        "url": "https://www.meetup.com/agile-toulouse/events/317160108/",
+        "extra_urls": [],
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-17",
+        "city": "Toulouse",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "meetup"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.20231,
+          48.89809
+        ]
+      },
+      "properties": {
+        "name": "IA et énergie : petit-déjeuner exécutif",
+        "url": "https://www.agenda-tech.com/events/ia-energie-petit-dejeuner-paris-2026",
+        "extra_urls": [
+          "https://beexecutiveevents.com/events/ia-energie-paris-17-decembre-2026"
+        ],
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-17",
+        "city": "Nanterre",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.76322,
+          45.17844
+        ]
+      },
+      "properties": {
+        "name": "Minalogic Innovation Talks - Quantique",
+        "url": "https://www.agenda-tech.com/events/minalogic-innovation-talks-quantique",
+        "extra_urls": [
+          "https://www.minalogic.com/"
+        ],
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-17",
+        "city": "Saint-Martin-d'Hères",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.34226,
+          48.8667
+        ]
+      },
+      "properties": {
+        "name": "Soirée Python",
+        "url": "https://discuss.afpy.org/t/sur-paris-meetup-le-17-decembre/3390",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36944"
+        ],
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-17",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Rencontre visio conviviale Libre en Communs",
+        "url": "https://www.a-lec.org",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/36246"
+        ],
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-18",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2285,7 +5222,130 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Jamaican Christmas Dinner in Paris",
+        "url": "https://www.eventbrite.fr/e/jamaican-christmas-dinner-in-paris-tickets-2005357033871",
+        "extra_urls": [
+          "https://flupa.eu/"
+        ],
+        "start_date": "2026-12-20",
+        "end_date": "2026-12-20",
+        "city": "Boulougne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.04539,
+          50.63095
         ]
+      },
+      "properties": {
+        "name": "[Chtitedev] En non mixité : Féminisme n'est pas un gros mot. Engagez-vous !",
+        "url": "https://www.meetup.com/software-craftsmanship-lille/events/317473832/",
+        "extra_urls": [
+          "https://www.meetup.com/software-craftsmanship-lille/"
+        ],
+        "start_date": "2027-01-12",
+        "end_date": "2027-01-12",
+        "city": "Lille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "cloud",
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.06213,
+          14.64782
+        ]
+      },
+      "properties": {
+        "name": "Panocrim 2027",
+        "url": "https://www.agenda-tech.com/events/panocrim-2027",
+        "extra_urls": [
+          "https://clusif.fr/agenda/panocrim-2/"
+        ],
+        "start_date": "2027-01-13",
+        "end_date": "2027-01-13",
+        "city": "France",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.7243,
+          45.18283
+        ]
+      },
+      "properties": {
+        "name": "SnowCamp Conference",
+        "url": "https://www.agenda-tech.com/events/snowcamp-conference-2027",
+        "extra_urls": [
+          "https://snowcamp.io",
+          "https://snowcamp.io/"
+        ],
+        "start_date": "2027-01-13",
+        "end_date": "2027-01-16",
+        "city": "Grenoble",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte",
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2310,7 +5370,12 @@
         "sources": [
           "afup_lettre_ouverte",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2330,7 +5395,41 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "HR Technologies France",
+        "url": "https://www.agenda-tech.com/events/hr-technologies-france",
+        "extra_urls": [
+          "https://www.hrtechnologiesfrance.com/"
+        ],
+        "start_date": "2027-01-19",
+        "end_date": "2027-01-20",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2354,7 +5453,12 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2380,7 +5484,130 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Learning Technologies France",
+        "url": "https://www.agenda-tech.com/events/learning-technologies-france-2027",
+        "extra_urls": [
+          "https://www.learningtechnologiesfrance.com"
+        ],
+        "start_date": "2027-01-20",
+        "end_date": "2027-01-21",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "Tour de la résilience – Lyon",
+        "url": "https://www.agenda-tech.com/events/tour-de-la-resilience-lyon-2027",
+        "extra_urls": [
+          "https://numeum.fr/tour-de-la-resilience-lyon/"
+        ],
+        "start_date": "2027-01-20",
+        "end_date": "2027-01-20",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Développer avec Claude Code, les fondations",
+        "url": "https://luma.com/devwithai-x95b",
+        "extra_urls": [
+          "https://devw.ai/"
+        ],
+        "start_date": "2027-01-21",
+        "end_date": "2027-01-21",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "ia",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.89004,
+          45.76897
+        ]
+      },
+      "properties": {
+        "name": "Forum Ouvert Hiver",
+        "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/events/317604247/",
+        "extra_urls": [
+          "https://www.meetup.com/fr-fr/software-craftsmanship-lyon/"
+        ],
+        "start_date": "2027-01-22",
+        "end_date": "2027-01-22",
+        "city": "Villeurbanne",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2407,7 +5634,76 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Cyber Show Paris 2027",
+        "url": "https://www.agenda-tech.com/events/cyber-show-paris-2027",
+        "extra_urls": [
+          "https://www.cybershowparis.fr/"
+        ],
+        "start_date": "2027-01-26",
+        "end_date": "2027-01-27",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "DecideOm Tour 2027 – Lyon",
+        "url": "https://www.decideom.fr/",
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/decideom-tour-2027-lyon",
+          "https://www.agenda-tech.com/events/decideom-tour-paris"
+        ],
+        "start_date": "2027-01-26",
+        "end_date": "2027-01-28",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2434,7 +5730,14 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cyber",
+          "oss",
+          "dev"
+        ],
+        "cfp_url": "https://sessionize.com/codeandcompliance_jan2027/",
+        "cfp_end_date": "2026-12-07"
       }
     },
     {
@@ -2461,7 +5764,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2488,7 +5796,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": "https://pretalx.com/fossapalooza-2027/submit/",
+        "cfp_end_date": "2026-11-30"
       }
     },
     {
@@ -2515,7 +5828,43 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": "https://sessionize.com/mysql-belgian-days-2027/",
+        "cfp_end_date": "2026-11-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2325,
+          48.71645
         ]
+      },
+      "properties": {
+        "name": "Rencontres Cybersécurité et Défense IP Paris 2027",
+        "url": "https://www.agenda-tech.com/events/rencontres-cybersecurite-defense-ip-paris-2027",
+        "extra_urls": [
+          "https://www.ip-paris.fr/actualites/les-rencontres-cybersecurite-et-defense-2026-de-linstitut-polytechnique-de-paris"
+        ],
+        "start_date": "2027-01-28",
+        "end_date": "2027-01-28",
+        "city": "Palaiseau",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2542,7 +5891,13 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2566,7 +5921,12 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2590,7 +5950,12 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": "https://pretalx.com/openembedded-workshop-2027/cfp",
+        "cfp_end_date": "2026-12-20"
       }
     },
     {
@@ -2614,7 +5979,225 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "AI Day 2027 – France Digitale",
+        "url": "https://www.agenda-tech.com/events/ai-day-france-digitale-2027",
+        "extra_urls": [
+          "https://ai-day.org/"
+        ],
+        "start_date": "2027-02-02",
+        "end_date": "2027-02-02",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Cyber-IA Expo",
+        "url": "https://www.agenda-tech.com/events/cyber-ia-expo-2027",
+        "extra_urls": [
+          "https://ia-cyber.com"
+        ],
+        "start_date": "2027-02-02",
+        "end_date": "2027-02-02",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Mimecast Elevate 2027",
+        "url": "https://www.agenda-tech.com/events/mimecast-elevate-2027",
+        "extra_urls": [
+          "https://info.mimecast.com/mimecast-elevate.html"
+        ],
+        "start_date": "2027-02-02",
+        "end_date": "2027-02-02",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "IT Partners",
+        "url": "https://www.agenda-tech.com/events/it-partners-2027",
+        "extra_urls": [
+          "https://www.itpartners.fr"
+        ],
+        "start_date": "2027-02-03",
+        "end_date": "2027-02-04",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.7243,
+          45.18283
+        ]
+      },
+      "properties": {
+        "name": "Tech&Fest 2027",
+        "url": "https://www.agenda-tech.com/events/tech-fest-2027",
+        "extra_urls": [
+          "https://www.tech-fest.fr/fr"
+        ],
+        "start_date": "2027-02-03",
+        "end_date": "2027-02-04",
+        "city": "Grenoble",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.10094,
+          50.67684
+        ]
+      },
+      "properties": {
+        "name": "DecideOm Tour 2027 – Lille",
+        "url": "https://www.agenda-tech.com/events/decideom-tour-de-lille",
+        "extra_urls": [
+          "https://www.decideom.fr/"
+        ],
+        "start_date": "2027-02-04",
+        "end_date": "2027-02-04",
+        "city": "Marcq-en-Barœul",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.00458,
+          43.55547
+        ]
+      },
+      "properties": {
+        "name": "World AI Cannes Festival",
+        "url": "https://www.agenda-tech.com/events/world-ai-cannes-festival-2027",
+        "extra_urls": [
+          "https://waicf.com/"
+        ],
+        "start_date": "2027-02-09",
+        "end_date": "2027-02-10",
+        "city": "Cannes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2638,7 +6221,12 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2653,7 +6241,9 @@
       "properties": {
         "name": "Touraine Tech 2027",
         "url": "https://touraine.tech/",
-        "extra_urls": [],
+        "extra_urls": [
+          "https://www.agenda-tech.com/events/touraine-tech-2027"
+        ],
         "start_date": "2027-02-18",
         "end_date": "2027-02-19",
         "city": "Tours",
@@ -2661,8 +6251,16 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2678,18 +6276,89 @@
         "name": "AlpOSS 2027",
         "url": "https://alposs.fr/",
         "extra_urls": [
+          "https://www.agenda-tech.com/events/alposs-2027",
+          "https://alposs.fr",
+          "https://www.agendadulibre.org/events/36502",
           "https://dev.events/conferences/alp-oss-2027-pyey8pkv"
         ],
-        "start_date": "2027-02-23",
+        "start_date": "2027-02-22",
         "end_date": "2027-02-23",
         "city": "Échirolles",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
+          "agendadulibre.org",
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "oss",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Data Center Nation Paris",
+        "url": "https://www.agenda-tech.com/events/data-center-nation-paris-2027",
+        "extra_urls": [
+          "https://datacenternation.com"
+        ],
+        "start_date": "2027-02-23",
+        "end_date": "2027-02-23",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Paris Roundtable - European Regulatory Coordination and Market Supervision",
+        "url": "https://www.agenda-tech.com/events/paris-roundtable-european-regulatory-coordination-and-market-supervisi-2027",
+        "extra_urls": [
+          "https://blockchaintelligence.com/global-roundtables-on-open-blockchain-intelligence-standards-obis/"
+        ],
+        "start_date": "2027-02-23",
+        "end_date": "2027-02-23",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2718,7 +6387,45 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Data & AI Sovereignty Summit Paris 2027",
+        "url": "https://www.agenda-tech.com/events/data-ai-sovereignty-summit-paris-2027",
+        "extra_urls": [
+          "https://data-ai-sovereignty.fr/"
+        ],
+        "start_date": "2027-02-24",
+        "end_date": "2027-02-24",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2742,7 +6449,77 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.07306,
+          49.35464
         ]
+      },
+      "properties": {
+        "name": "CTO Summit 2027",
+        "url": "https://www.agenda-tech.com/events/cto-summit-republik-2027",
+        "extra_urls": [
+          "https://www.republikgroup.com/articles/8a5f2516-5cbe-f111-a6a9-6045bdf5ca6d/cto-summit-2027-quand-les-cto-echangent-entre-pairs"
+        ],
+        "start_date": "2027-02-28",
+        "end_date": "2027-03-01",
+        "city": "Deauville",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "ObservabilityCON on the Road Paris 2027",
+        "url": "https://www.agenda-tech.com/events/observabilitycon-on-the-road-paris-2027",
+        "extra_urls": [
+          "https://grafana.com/fr/events/observabilitycon-on-the-road/paris/"
+        ],
+        "start_date": "2027-03-03",
+        "end_date": "2027-03-03",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cloud"
+        ],
+        "cfp_url": "https://pretalx.com/grafanacon-2027/cfp",
+        "cfp_end_date": "2027-01-11"
       }
     },
     {
@@ -2766,7 +6543,12 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2790,7 +6572,12 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2817,7 +6604,74 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Paris AI Agent Summit 2027",
+        "url": "https://www.agenda-tech.com/events/paris-ai-agent-summit-2027",
+        "extra_urls": [
+          "https://www.parisagentsummit.com/fr"
+        ],
+        "start_date": "2027-03-08",
+        "end_date": "2027-03-09",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.04539,
+          50.63095
+        ]
+      },
+      "properties": {
+        "name": "INCYBER Europe",
+        "url": "https://www.agenda-tech.com/events/incyber-forum-europe-2027",
+        "extra_urls": [
+          "https://europe.forum-incyber.com/"
+        ],
+        "start_date": "2027-03-09",
+        "end_date": "2027-03-11",
+        "city": "Lille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2841,7 +6695,37 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "One to One Retail E-commerce",
+        "url": "https://www.agenda-tech.com/events/one-to-one-retail-ecommerce-2027",
+        "extra_urls": [
+          "https://www.1to1-retail-ecommerce.com/fr-FR"
+        ],
+        "start_date": "2027-03-09",
+        "end_date": "2027-03-11",
+        "city": "Monaco",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2865,7 +6749,12 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2881,6 +6770,8 @@
         "name": "DevFest Nantes 2027",
         "url": "https://devfest.gdgnantes.com/",
         "extra_urls": [
+          "https://www.agenda-tech.com/events/devfest-nantes-2027",
+          "https://gdgnantes.com",
           "https://dev.events/conferences/devfest-nantes-2027-jekjtxui"
         ],
         "start_date": "2027-03-11",
@@ -2890,9 +6781,76 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.7243,
+          45.18283
         ]
+      },
+      "properties": {
+        "name": "Minalogic Business Meetings 2027",
+        "url": "https://www.agenda-tech.com/events/minalogic-business-meetings-2027",
+        "extra_urls": [
+          "https://www.minalogic.com/"
+        ],
+        "start_date": "2027-03-11",
+        "end_date": "2027-03-11",
+        "city": "Grenoble",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "Global Industrie 2027",
+        "url": "https://www.agenda-tech.com/events/global-industrie-2027",
+        "extra_urls": [
+          "https://www.global-industrie.com/"
+        ],
+        "start_date": "2027-03-14",
+        "end_date": "2027-03-17",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2919,7 +6877,104 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "cyber",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "F.A.B. IMPULSE 2027",
+        "url": "https://www.agenda-tech.com/events/fab-impulse-paris-2027",
+        "extra_urls": [
+          "https://www.fab-impulse.fr/"
+        ],
+        "start_date": "2027-03-15",
+        "end_date": "2027-03-15",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Oracle AI World Tour Paris 2027",
+        "url": "https://www.agenda-tech.com/events/oracle-ai-world-tour-paris-2027",
+        "extra_urls": [
+          "https://www.oracle.com/ai-world-tour/"
+        ],
+        "start_date": "2027-03-15",
+        "end_date": "2027-03-15",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.4338,
+          43.60408
+        ]
+      },
+      "properties": {
+        "name": "Future Intelligence 2027",
+        "url": "https://www.agenda-tech.com/events/future-intelligence-2027",
+        "extra_urls": [
+          "https://futureintelligence.tech/"
+        ],
+        "start_date": "2027-03-16",
+        "end_date": "2027-03-16",
+        "city": "Toulouse",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2943,7 +6998,75 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Entrypoint 2027 – Offensive Security Conference",
+        "url": "https://www.agenda-tech.com/events/entrypoint-2027",
+        "extra_urls": [
+          "https://entrypoint.fr/"
+        ],
+        "start_date": "2027-03-18",
+        "end_date": "2027-03-19",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "All4Customer Paris",
+        "url": "https://www.agenda-tech.com/events/all4customer-paris-2027",
+        "extra_urls": [
+          "https://www.all4customer-paris.com"
+        ],
+        "start_date": "2027-03-23",
+        "end_date": "2027-03-25",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2967,7 +7090,45 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.00458,
+          43.55547
         ]
+      },
+      "properties": {
+        "name": "IT & Cybersecurity Meetings",
+        "url": "https://www.agenda-tech.com/events/it-cybersecurity-meeting-2027",
+        "extra_urls": [
+          "https://www.it-and-cybersecurity-one-to-one-meetings.fr"
+        ],
+        "start_date": "2027-03-23",
+        "end_date": "2027-03-25",
+        "city": "Cannes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber",
+          "cloud",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -2983,6 +7144,7 @@
         "name": "ParisTestConf 2027",
         "url": "https://paristestconf.com/",
         "extra_urls": [
+          "https://www.agenda-tech.com/events/paristestconf-2027",
           "https://dev.events/conferences/paris-test-conf-2027-qrmvy10v"
         ],
         "start_date": "2027-03-23",
@@ -2993,9 +7155,15 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3022,7 +7190,71 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "produit",
+          "dev"
+        ],
+        "cfp_url": "https://sessionize.com/printemps-agile-2027/",
+        "cfp_end_date": "2026-12-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "Techinnov",
+        "url": "https://www.agenda-tech.com/events/techinnov",
+        "extra_urls": [
+          "https://www.techinnov.events/"
+        ],
+        "start_date": "2027-03-23",
+        "end_date": "2027-03-23",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.46629,
+          46.32723
+        ]
+      },
+      "properties": {
+        "name": "Agile Niort",
+        "url": "https://agileniort.fr/",
+        "extra_urls": [],
+        "start_date": "2027-03-25",
+        "end_date": "2027-03-25",
+        "city": "Niort",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "developers.events"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": "https://sessionize.com/agile-niort-2027",
+        "cfp_end_date": "2027-01-06"
       }
     },
     {
@@ -3039,6 +7271,7 @@
         "url": "https://live.symfony.com/2027-paris/",
         "extra_urls": [
           "https://symfony.com/",
+          "https://www.agenda-tech.com/events/symfonylive-paris-2027",
           "https://dev.events/conferences/symfony-live-paris-2027-rfcbtpkn"
         ],
         "start_date": "2027-03-25",
@@ -3049,8 +7282,259 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events"
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
         ]
+      },
+      "properties": {
+        "name": "BIM World",
+        "url": "https://www.agenda-tech.com/events/bim-world",
+        "extra_urls": [
+          "https://bim-w.com/"
+        ],
+        "start_date": "2027-03-30",
+        "end_date": "2027-03-31",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Paris Space Week 2027",
+        "url": "https://www.agenda-tech.com/events/paris-space-week-2027",
+        "extra_urls": [
+          "http://www.paris-space-week.com"
+        ],
+        "start_date": "2027-03-30",
+        "end_date": "2027-03-31",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Agentic Business Forum 2027",
+        "url": "https://www.agenda-tech.com/events/agentic-business-forum-2027",
+        "extra_urls": [
+          "https://agenticbusinessforum.hubinstitute.com/"
+        ],
+        "start_date": "2027-03-31",
+        "end_date": "2027-03-31",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.46682,
+          47.29712
+        ]
+      },
+      "properties": {
+        "name": "Convergence Robotique 2027",
+        "url": "https://www.agenda-tech.com/events/convergence-robotique-2027",
+        "extra_urls": [
+          "https://c-robotique-france2030.org/fr/convergence-robotique-2027-carquefou-44-les-31-mars-et-1er-avril-2027-186"
+        ],
+        "start_date": "2027-03-31",
+        "end_date": "2027-04-01",
+        "city": "Carquefou",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "FinTech R:Evolution 2027",
+        "url": "https://www.agenda-tech.com/events/fintech-revolution-2027",
+        "extra_urls": [],
+        "start_date": "2027-03-31",
+        "end_date": "2027-03-31",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.835,
+          45.758
+        ]
+      },
+      "properties": {
+        "name": "Salon de la Data et de l'IA 2027 — Lyon",
+        "url": "https://www.agenda-tech.com/events/salon-de-la-data-et-de-lia-2027",
+        "extra_urls": [
+          "https://salondata.fr/"
+        ],
+        "start_date": "2027-03-31",
+        "end_date": "2027-03-31",
+        "city": "Lyon",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "AWS Summit Paris 2027",
+        "url": "https://www.agenda-tech.com/events/aws-summit-paris-2027",
+        "extra_urls": [
+          "https://aws.amazon.com/fr/events/summits/paris/"
+        ],
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-01",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "ia",
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.08162,
+          43.62782
+        ]
+      },
+      "properties": {
+        "name": "Le CRiP en Région – Sophia-Antipolis 2027",
+        "url": "https://www.agenda-tech.com/events/crip-en-region-sophia-antipolis-2027",
+        "extra_urls": [
+          "https://www.crip-asso.fr/detail_event/sophia-antipolis-3"
+        ],
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-01",
+        "city": "Biot",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cloud",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3074,7 +7558,13 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3090,18 +7580,147 @@
         "name": "Devoxx France 2027",
         "url": "https://www.devoxx.fr/",
         "extra_urls": [
+          "https://www.agenda-tech.com/events/devoxx-france-2027",
           "https://dev.events/conferences/devoxx-france-tq1dnu-n"
         ],
-        "start_date": "2027-04-07",
+        "start_date": "2027-04-06",
         "end_date": "2027-04-09",
         "city": "Paris",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "ia",
+          "cyber",
+          "cloud"
+        ],
+        "cfp_url": "https://www.devoxx.fr/presenter",
+        "cfp_end_date": "2027-01-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.04539,
+          50.63095
         ]
+      },
+      "properties": {
+        "name": "EDBT/ICDT Joint Conference",
+        "url": "https://www.agenda-tech.com/events/edbticdt-joint-conference-2027",
+        "extra_urls": [
+          "https://edbticdt2027.github.io/?contents=main.html"
+        ],
+        "start_date": "2027-04-06",
+        "end_date": "2027-04-09",
+        "city": "Lille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Quantum Networks Summit 2027",
+        "url": "https://www.agenda-tech.com/events/quantum-networks-summit-2027",
+        "extra_urls": [
+          "https://www.uppersideconferences.com/quantum-networks/2027/"
+        ],
+        "start_date": "2027-04-06",
+        "end_date": "2027-04-07",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.347,
+          48.859
+        ]
+      },
+      "properties": {
+        "name": "Upperside World Congress Paris",
+        "url": "https://www.agenda-tech.com/events/upperside-world-congress-paris-2027",
+        "extra_urls": [
+          "https://www.uppersideconferences.com/uwc/2027/index.html"
+        ],
+        "start_date": "2027-04-06",
+        "end_date": "2027-04-08",
+        "city": "Paris",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.77159,
+          48.05954
+        ]
+      },
+      "properties": {
+        "name": "Laval Virtual",
+        "url": "https://www.agenda-tech.com/events/laval-virtual-2027",
+        "extra_urls": [
+          "https://laval-virtual.com/"
+        ],
+        "start_date": "2027-04-07",
+        "end_date": "2027-04-09",
+        "city": "Laval",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3128,7 +7747,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3155,7 +7779,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": "https://sessionize.com/agntcon-mcpcon-north-america-2027/",
+        "cfp_end_date": "2027-01-18"
       }
     },
     {
@@ -3182,7 +7811,44 @@
         "sources": [
           "dev.events",
           "developers.events"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": "https://ocxconf.org/call-for-proposals/",
+        "cfp_end_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.55533,
+          47.23937
         ]
+      },
+      "properties": {
+        "name": "Le CRiP en Région – Nantes 2027",
+        "url": "https://www.agenda-tech.com/events/crip-en-region-nantes-2027",
+        "extra_urls": [
+          "https://www.crip-asso.fr/events/all/Le%20CRiP%20en%20R%C3%A9gion"
+        ],
+        "start_date": "2027-04-14",
+        "end_date": "2027-04-14",
+        "city": "Nantes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cloud",
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3206,7 +7872,12 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3214,26 +7885,94 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          4.835,
-          45.758
+          4.89004,
+          45.76897
         ]
       },
       "properties": {
-        "name": "MiXit",
-        "url": "https://dev.events/conferences/mi-xit-8skfotpx",
+        "name": "MiXiT 2027",
+        "url": "https://mixitconf.org/en/",
         "extra_urls": [
-          "https://mixitconf.org/"
+          "https://www.agenda-tech.com/events/mixit-2027",
+          "https://mixitconf.org/",
+          "https://dev.events/conferences/mi-xit-8skfotpx"
         ],
-        "start_date": "2027-04-22",
+        "start_date": "2027-04-21",
         "end_date": "2027-04-23",
-        "city": "Lyon",
+        "city": "Villeurbanne",
         "country": "France",
         "is_online": false,
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events"
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.75219,
+          47.65997
         ]
+      },
+      "properties": {
+        "name": "Botconf 2027",
+        "url": "https://www.agenda-tech.com/events/botconf-2027",
+        "extra_urls": [
+          "https://www.botconf.eu"
+        ],
+        "start_date": "2027-04-27",
+        "end_date": "2027-04-29",
+        "city": "Vannes",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.4338,
+          43.60408
+        ]
+      },
+      "properties": {
+        "name": "THCon 2027 – Toulouse Hacking Convention",
+        "url": "https://www.agenda-tech.com/events/thcon-2027",
+        "extra_urls": [
+          "https://thcon.party/"
+        ],
+        "start_date": "2027-04-28",
+        "end_date": "2027-04-29",
+        "city": "Toulouse",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": false,
+        "sources": [
+          "agenda-tech.com"
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3249,6 +7988,8 @@
         "name": "Mobile Makers 2027",
         "url": "https://mobilemakers.fr/",
         "extra_urls": [
+          "https://dev.events/conferences/mobile-makers-suob-3yf",
+          "https://www.agenda-tech.com/events/mobile-makers-2027",
           "https://dev.events/conferences/mobile-makers-2027-ymqomp-u"
         ],
         "start_date": "2027-04-30",
@@ -3259,9 +8000,16 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte",
+          "agenda-tech.com",
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "dev",
+          "oss"
+        ],
+        "cfp_url": "https://mobilemakers.fr/cfp",
+        "cfp_end_date": "2027-01-18"
       }
     },
     {
@@ -3285,7 +8033,13 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [
+          "data",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3312,7 +8066,12 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": "https://sessionize.com/ba-beyond-27/",
+        "cfp_end_date": "2026-11-30"
       }
     },
     {
@@ -3340,7 +8099,13 @@
         "sources": [
           "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": "https://devopsdays-geneva.ch/cfp_submit.php",
+        "cfp_end_date": "2027-02-07"
       }
     },
     {
@@ -3355,7 +8120,9 @@
       "properties": {
         "name": "OW2con'27",
         "url": "https://www.ow2con.org/",
-        "extra_urls": [],
+        "extra_urls": [
+          "https://dev.events/conferences/ow-2con-27-meltkfz0"
+        ],
         "start_date": "2027-05-25",
         "end_date": "2027-05-26",
         "city": "Châtillon",
@@ -3363,8 +8130,15 @@
         "is_online": false,
         "is_afup_signatory": false,
         "sources": [
+          "dev.events",
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "oss",
+          "dev"
+        ],
+        "cfp_url": "https://pretalx.com/ow2con-2027/cfp",
+        "cfp_end_date": "2027-01-31"
       }
     },
     {
@@ -3388,7 +8162,12 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cyber"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3412,7 +8191,35 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "cloud"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Large Language Models (LLMs) 2027",
+        "url": "https://dev.events/conferences/large-language-models-ll-ms-2027-gzdybmmv",
+        "extra_urls": [],
+        "start_date": "2027-06-10",
+        "end_date": "2027-06-10",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "dev.events"
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3436,7 +8243,14 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "ia",
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": "https://conference-hall.io/techready-2027",
+        "cfp_end_date": "2027-03-28"
       }
     },
     {
@@ -3460,7 +8274,10 @@
         "is_afup_signatory": false,
         "sources": [
           "dev.events"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3486,7 +8303,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3510,7 +8330,37 @@
         "is_afup_signatory": false,
         "sources": [
           "developers.events"
-        ]
+        ],
+        "topics": [
+          "ia"
+        ],
+        "cfp_url": "https://conference-hall.io/normandie-ai-2026",
+        "cfp_end_date": "2027-05-13"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "ANNULE : Mapathon en ligne 2026-2027 par CartONG",
+        "url": "https://www.cartong.org",
+        "extra_urls": [
+          "https://www.agendadulibre.org/events/35639"
+        ],
+        "start_date": "2027-07-26",
+        "end_date": "2027-07-26",
+        "city": "En ligne",
+        "country": "",
+        "is_online": true,
+        "is_afup_signatory": false,
+        "sources": [
+          "agendadulibre.org"
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3534,7 +8384,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3558,7 +8413,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3582,7 +8442,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3606,7 +8471,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3630,7 +8500,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3654,7 +8529,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3672,7 +8550,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3696,7 +8577,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3720,7 +8604,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3744,7 +8633,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3768,7 +8660,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3792,7 +8689,13 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3810,7 +8713,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3834,7 +8740,13 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3858,7 +8770,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3876,7 +8793,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3894,7 +8814,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -3912,73 +8837,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          2.347,
-          48.859
-        ]
-      },
-      "properties": {
-        "name": "ContextCon",
-        "url": "https://contextcon.org/",
-        "extra_urls": [],
-        "start_date": null,
-        "end_date": null,
-        "city": "Paris",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          4.835,
-          45.758
-        ]
-      },
-      "properties": {
-        "name": "CTO de Lyon",
-        "url": "https://cto-de-lyon.fr/",
-        "extra_urls": [],
-        "start_date": null,
-        "end_date": null,
-        "city": "Lyon",
-        "country": "France",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": null,
-      "properties": {
-        "name": "Dev With AI",
-        "url": "https://devw.ai/",
-        "extra_urls": [],
-        "start_date": null,
-        "end_date": null,
-        "city": "",
-        "country": "",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4002,7 +8866,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4026,7 +8895,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4044,7 +8918,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4062,7 +8939,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4080,7 +8962,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4104,25 +8989,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": null,
-      "properties": {
-        "name": "Flupa",
-        "url": "https://flupa.eu/",
-        "extra_urls": [],
-        "start_date": null,
-        "end_date": null,
-        "city": "",
-        "country": "",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4146,7 +9016,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4164,7 +9039,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4177,8 +9055,8 @@
         ]
       },
       "properties": {
-        "name": "GenerationAI Paris",
-        "url": "https://www.generationaiconf.com/events/paris",
+        "name": "GDG Paris",
+        "url": "https://www.meetup.com/fr-FR/gdg-paris/",
         "extra_urls": [],
         "start_date": null,
         "end_date": null,
@@ -4188,7 +9066,40 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.04539,
+          50.63095
         ]
+      },
+      "properties": {
+        "name": "Golang Franca",
+        "url": "https://golangfranca.org/",
+        "extra_urls": [],
+        "start_date": null,
+        "end_date": null,
+        "city": "Lille",
+        "country": "France",
+        "is_online": false,
+        "is_afup_signatory": true,
+        "sources": [
+          "afup_lettre_ouverte"
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4212,7 +9123,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4236,7 +9150,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4254,7 +9171,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4272,7 +9192,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4296,7 +9221,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4314,7 +9242,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4332,7 +9265,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4356,7 +9294,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4374,7 +9315,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4398,7 +9344,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "data"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4422,7 +9373,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4440,7 +9396,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "produit"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4464,7 +9425,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4488,25 +9452,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": null,
-      "properties": {
-        "name": "OpenStreetMap",
-        "url": "https://www.openstreetmap.org/",
-        "extra_urls": [],
-        "start_date": null,
-        "end_date": null,
-        "city": "",
-        "country": "",
-        "is_online": false,
-        "is_afup_signatory": true,
-        "sources": [
-          "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4530,7 +9481,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4554,7 +9510,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4572,7 +9531,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4590,7 +9554,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4614,7 +9583,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4638,7 +9612,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4662,7 +9641,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4686,7 +9670,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4710,7 +9699,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4734,7 +9728,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4758,7 +9755,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4776,7 +9776,12 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "oss"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4800,7 +9805,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4824,7 +9832,13 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [
+          "cloud",
+          "dev"
+        ],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     },
     {
@@ -4842,7 +9856,10 @@
         "is_afup_signatory": true,
         "sources": [
           "afup_lettre_ouverte"
-        ]
+        ],
+        "topics": [],
+        "cfp_url": null,
+        "cfp_end_date": null
       }
     }
   ]

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="Carte interactive et agenda filtrable des prochains événements tech francophones et des communautés signataires de la lettre ouverte de l’AFUP.">
+  <meta name="description" content="Carte interactive, CFP ouverts et agenda filtrable des prochains événements tech francophones et des communautés signataires de la lettre ouverte de l’AFUP.">
   <title>Carte des événements tech francophones</title>
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
@@ -32,7 +32,7 @@
             </span>
             <div>
               <h1>Événements tech francophones</h1>
-              <p class="subtitle">Agenda ouvert &amp; signataires de la <a href="https://lettreouverte.afup.org/" rel="noreferrer">lettre ouverte AFUP</a></p>
+              <p class="subtitle">Agenda ouvert, CFP &amp; signataires de la <a href="https://lettreouverte.afup.org/" rel="noreferrer">lettre ouverte AFUP</a></p>
             </div>
           </div>
           <a class="download" href="./events.geojson" download aria-label="Télécharger le fichier GeoJSON">
@@ -55,6 +55,20 @@
             </div>
 
             <div class="filter-grid">
+              <div class="field field-wide">
+                <label for="topic">Thématique</label>
+                <select id="topic" name="topic">
+                  <option value="">Toutes les thématiques</option>
+                  <option value="ia">IA, LLM &amp; Agents</option>
+                  <option value="dev">Dev, Langages &amp; Craft</option>
+                  <option value="cloud">Cloud, DevOps &amp; Infra</option>
+                  <option value="cyber">Cybersécurité &amp; Résilience</option>
+                  <option value="data">Data &amp; Bases de données</option>
+                  <option value="oss">Open Source &amp; Logiciel libre</option>
+                  <option value="produit">Produit, Agile &amp; UX</option>
+                  <option value="greentech">GreenTech &amp; Sobriété</option>
+                </select>
+              </div>
               <div class="field">
                 <label for="period">Période</label>
                 <select id="period" name="period">
@@ -65,7 +79,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="country">Pays</label>
+                <label for="country">Pays / Territoire</label>
                 <select id="country" name="country">
                   <option value="">Tous les pays</option>
                 </select>
@@ -78,6 +92,9 @@
                   <option value="alafrench">À la French</option>
                   <option value="developers.events">developers.events</option>
                   <option value="dev.events">dev.events</option>
+                  <option value="agenda-tech.com">Agenda Tech</option>
+                  <option value="agendadulibre.org">Agenda du Libre</option>
+                  <option value="fost">FOST Paris</option>
                   <option value="luma">Luma</option>
                   <option value="meetup">Meetup</option>
                 </select>
@@ -94,10 +111,16 @@
             </div>
 
             <div class="filter-pills">
-              <label for="afup" class="check">
-                <input id="afup" name="afup" type="checkbox" value="1">
-                <span>Signataires AFUP uniquement</span>
-              </label>
+              <div class="toggle-group">
+                <label for="afup" class="check afup-check">
+                  <input id="afup" name="afup" type="checkbox" value="1">
+                  <span>Signataires AFUP</span>
+                </label>
+                <label for="cfp" class="check cfp-check">
+                  <input id="cfp" name="cfp" type="checkbox" value="1">
+                  <span>CFP ouverts</span>
+                </label>
+              </div>
               <button id="reset" type="reset" class="reset-btn" hidden>Réinitialiser</button>
             </div>
           </form>
@@ -114,7 +137,7 @@
           <p id="status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
 
-        <ul id="list" role="list"></ul>
+        <div id="list" class="timeline"></div>
         <noscript>
           <p class="noscript-msg">Activez JavaScript pour explorer la carte interactive ou téléchargez directement le fichier GeoJSON.</p>
         </noscript>
