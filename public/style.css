@@ -446,6 +446,7 @@
   }
 
   select {
+    -webkit-appearance: none;
     appearance: none;
     inline-size: 100%;
     min-block-size: 2.2rem;
@@ -812,13 +813,15 @@
 
   .meta-item {
     display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
+    align-items: flex-start;
+    gap: 0.32rem;
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .meta-item svg {
     flex-shrink: 0;
+    margin-block-start: 0.18rem;
     opacity: 0.8;
   }
 
@@ -1102,6 +1105,10 @@
   margin: 0.75rem 0.9rem;
   font-family: inherit;
   line-height: 1.45;
+}
+
+.leaflet-popup-content p {
+  margin: 0;
 }
 
 .popup-title {

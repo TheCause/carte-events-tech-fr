@@ -171,7 +171,23 @@ function link(url, label, className) {
 }
 
 function locationText(p) {
-  return p.is_online ? 'En ligne' : [p.city, p.country].filter(Boolean).join(', ') || 'Lieu non précisé';
+  if (p.is_online) return 'En ligne';
+  const cityCountry = [p.city, p.country].filter(Boolean).join(', ');
+  return [p.venue, p.address, cityCountry].filter(Boolean).join(' · ') || 'Lieu non précisé';
+}
+
+function icsLocationText(p) {
+  if (p.is_online) return 'En ligne';
+  return [p.venue, p.address, p.city, p.country].filter(Boolean).join(', ') || 'Lieu non précisé';
+}
+
+function isPreciseLocation(p) {
+  return p.location_precision === 'exact' || p.location_precision === 'address';
+}
+
+function targetZoomFor(p, singleFilter = false) {
+  if (isPreciseLocation(p)) return singleFilter ? 15 : 16;
+  return singleFilter ? 11 : 12;
 }
 
 function timeElement(isoDate) {
@@ -284,7 +300,7 @@ function downloadIcs(p) {
     `DTSTART;VALUE=DATE:${dtStart}`,
     `DTEND;VALUE=DATE:${dtEnd}`,
     `SUMMARY:${escapeIcs(p.name)}`,
-    `LOCATION:${escapeIcs(locationText(p))}`,
+    `LOCATION:${escapeIcs(icsLocationText(p))}`,
     p.url ? `URL:${escapeIcs(p.url)}` : '',
     p.url ? `DESCRIPTION:${escapeIcs(p.url)}` : '',
     'END:VEVENT',
@@ -472,7 +488,11 @@ function buildCard(feature, today, markers) {
         $('map-heading').scrollIntoView({ behavior: 'smooth' });
       }
       $('map-heading').focus({ preventScroll: true });
+      const desiredZoom = targetZoomFor(p, false);
       cluster.zoomToShowLayer(marker, () => {
+        if (map.getZoom() < desiredZoom) {
+          map.setView(marker.getLatLng(), desiredZoom, { animate: false });
+        }
         marker.openPopup();
         opener = mapBtn;
         marker.getPopup().getElement()?.querySelector('a')?.focus();
@@ -530,7 +550,7 @@ function render(announce = false) {
     if (period === 'communities' && p.start_date) return false;
     if (term) {
       const topicWords = (p.topics || []).map(t => TOPIC_LABELS[t] || t);
-      const haystack = normalize([p.name, p.city, p.country, locationText(p), ...(p.sources || []), ...topicWords].join(' '));
+      const haystack = normalize([p.name, p.venue, p.address, p.city, p.country, locationText(p), ...(p.sources || []), ...topicWords].join(' '));
       if (!haystack.includes(term)) return false;
     }
     return true;
@@ -578,8 +598,13 @@ function render(announce = false) {
     opener = null;
     cluster.clearLayers();
     cluster.addLayers(markers);
-    if (markers.length === 1) map.setView(markers[0].getLatLng(), 9);
-    else if (markers.length > 1) map.fitBounds(cluster.getBounds(), { padding: [36, 36], maxZoom: 9 });
+    if (markers.length === 1) {
+      const singleMapped = selected.find(coordinates);
+      map.setView(markers[0].getLatLng(), targetZoomFor(singleMapped?.properties || {}, true));
+    } else if (markers.length > 1) {
+      const hasPrecise = selected.some(f => coordinates(f) && isPreciseLocation(f.properties));
+      map.fitBounds(cluster.getBounds(), { padding: [36, 36], maxZoom: hasPrecise ? 14 : 11 });
+    }
   }
 
   const datedCount = selected.filter(f => f.properties.start_date).length;

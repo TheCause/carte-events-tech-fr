@@ -412,6 +412,186 @@ class CollectTestCase(unittest.TestCase):
             self.assertEqual(at_events[0].cfp_url, "https://conference-hall.io/cyber-reims-2099")
             self.assertIsNotNone(at_events[0].cfp_end)
 
+    def test_precision_hierarchy_ban_guards_obfuscated_luma_and_enrichment(self):
+        future = "2099-09-18"
+        # 1. Meetup duplicated city/country suffix cleaning + venue extraction
+        meetup_ev = collect.parse_schema(
+            {
+                "@type": "Event",
+                "name": "Meetup Airflow & Data",
+                "description": "Soirée technique autour d'Airflow et Python.",
+                "startDate": future,
+                "url": "https://www.meetup.com/airflow-paris/events/1/",
+                "location": {
+                    "@type": "Place",
+                    "name": "Datadog",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "21 Rue de Châteaudun, 75009 Paris, France, Paris",
+                        "addressLocality": "Paris",
+                        "addressCountry": "fr",
+                    },
+                },
+            },
+            "https://www.meetup.com/",
+            "meetup",
+            require_tech=True,
+            multilingual_french=True,
+        )
+        self.assertIsNotNone(meetup_ev)
+        self.assertEqual(meetup_ev.venue, "Datadog")
+        self.assertEqual(meetup_ev.address, "21 Rue de Châteaudun")
+        self.assertEqual(meetup_ev.postal_code, "75009")
+        self.assertIsNone(meetup_ev.coords)
+
+        # 2. Luma 'guests-only' obfuscated Place.geo (Place.name == 'Puteaux, France', no streetAddress) is ignored
+        obfuscated = collect.parse_schema(
+            {
+                "@type": "Event",
+                "name": "Atelier Agents IA",
+                "description": "Rencontre francophone des développeurs d'agents IA.",
+                "startDate": future,
+                "url": "https://luma.com/private-ai",
+                "location": {
+                    "@type": "Place",
+                    "name": "Puteaux, France",
+                    "address": {"@type": "PostalAddress", "addressLocality": "Puteaux", "addressCountry": "FR"},
+                    "geo": {"@type": "GeoCoordinates", "latitude": 48.8925961387, "longitude": 2.2360182229},
+                },
+            },
+            "https://luma.com/paris",
+            "luma",
+            tech_and_french=True,
+        )
+        self.assertIsNotNone(obfuscated)
+        self.assertEqual(obfuscated.venue, "")
+        self.assertEqual(obfuscated.address, "")
+        self.assertIsNone(obfuscated.coords)
+
+        # 3. Deduplication upgrades city-only event with exact/street donor
+        city_only = collect.Event(
+            "Tech.Rocks Summit 2099", "https://events.tech.rocks/e/2099", future, future, "Paris", "FR", False, ["developers.events"]
+        )
+        street_donor = collect.Event(
+            "Tech.Rocks Summit",
+            "https://www.agenda-tech.com/events/tech-rocks-2099",
+            future,
+            future,
+            "Paris",
+            "FR",
+            False,
+            ["agenda-tech.com"],
+            venue="Théâtre de Paris",
+            address="15 Rue Blanche",
+            postal_code="75009",
+        )
+        merged = collect.deduplicate([city_only, street_donor])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0].url, "https://events.tech.rocks/e/2099")
+        self.assertEqual(merged[0].venue, "Théâtre de Paris")
+        self.assertEqual(merged[0].address, "15 Rue Blanche")
+        self.assertEqual(merged[0].postal_code, "75009")
+
+        # 4. enrich_locations ignores legal footer address and extracts body/JSON-LD event address
+        conf_ev = collect.Event(
+            "Conf Cloud Rennes 2099", "https://cloudrennes.example.fr/", future, future, "Rennes", "FR", False, ["developers.events"]
+        )
+        conf_html = """
+        <html lang="fr"><body>
+          <main><p>Rendez-vous au 14 Rue Saint-hélier, 35000 Rennes pour deux jours de conférences.</p></main>
+          <footer>Siège social : Association Loi 1901, 99 Rue de Rivoli, 75001 Paris — SIRET 123456789</footer>
+        </body></html>
+        """
+
+        # 5. Geocoder.locate: exact > BAN address (rejecting wrong city & bare venue) > Nominatim BE > city centroid
+        ban_calls = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            url = str(request.url)
+            if url == "https://cloudrennes.example.fr/":
+                return httpx.Response(200, text=conf_html, headers={"content-type": "text/html"})
+            if "data.geopf.fr" in url:
+                q = request.url.params.get("q", "")
+                kind = request.url.params.get("type", "")
+                ban_calls.append((q, kind))
+                if kind == "municipality":
+                    return httpx.Response(
+                        200,
+                        json={"features": [{"geometry": {"coordinates": [-1.6778, 48.1173]}, "properties": {"score": 0.94}}]},
+                    )
+                if "21 Rue de Châteaudun" in q:
+                    return httpx.Response(
+                        200,
+                        json={
+                            "features": [{
+                                "geometry": {"coordinates": [2.33841, 48.87632]},
+                                "properties": {"score": 0.96, "type": "housenumber", "city": "Paris", "postcode": "75009"},
+                            }]
+                        },
+                    )
+                if "Rue Homonyme" in q:
+                    # Wrong city returned by BAN (Marseille for a Rennes event) -> must be rejected!
+                    return httpx.Response(
+                        200,
+                        json={
+                            "features": [{
+                                "geometry": {"coordinates": [5.3698, 43.2965]},
+                                "properties": {"score": 0.88, "type": "street", "city": "Marseille", "postcode": "13001"},
+                            }]
+                        },
+                    )
+                return httpx.Response(200, json={"features": []})
+            if "nominatim.openstreetmap.org" in url:
+                return httpx.Response(
+                    200,
+                    json=[{"lat": "50.8467", "lon": "4.3525", "addresstype": "building"}],
+                )
+            raise AssertionError(f"Unexpected request: {url}")
+
+        with closing(sqlite3.connect(":memory:")) as db, httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            collect.enrich_locations(client, [conf_ev])
+            self.assertEqual(conf_ev.address, "14 Rue Saint-hélier")
+            self.assertEqual(conf_ev.postal_code, "35000")
+
+            geocoder = collect.Geocoder(db)
+            geocoder.last_request = None
+
+            # Tier 1: exact upstream coords (0 network calls)
+            exact_ev = collect.Event(
+                "Exact Conf", "https://example.fr", future, future, "Paris", "FR", coords=(48.87497, 2.29265), precision="exact"
+            )
+            self.assertEqual(geocoder.locate(None, exact_ev), ((48.87497, 2.29265), "exact"))
+
+            # Bare venue WITHOUT street address must NEVER trigger BAN street geocoding
+            bare_venue_ev = collect.Event(
+                "Grand Salon", "https://example.fr/2", future, future, "Rennes", "FR", venue="Couvent des Jacobins"
+            )
+            coords_bare, prec_bare = geocoder.locate(client, bare_venue_ev)
+            self.assertEqual(prec_bare, "city")
+            self.assertEqual(coords_bare, (48.1173, -1.6778))
+            self.assertTrue(all(kind == "municipality" for _, kind in ban_calls))
+
+            # Tier 2: valid BAN street address
+            coords_dd, prec_dd = geocoder.locate(client, meetup_ev)
+            self.assertEqual(prec_dd, "address")
+            self.assertEqual(coords_dd, (48.87632, 2.33841))
+
+            # Wrong-city BAN match falls back cleanly to Tier 3 ('city')
+            wrong_city_ev = collect.Event(
+                "Rennes Meetup", "https://example.fr/3", future, future, "Rennes", "FR", address="10 Rue Homonyme"
+            )
+            coords_wc, prec_wc = geocoder.locate(client, wrong_city_ev)
+            self.assertEqual(prec_wc, "city")
+            self.assertEqual(coords_wc, (48.1173, -1.6778))
+
+            # Foreign street address (BE) via Nominatim
+            be_ev = collect.Event(
+                "Brussels Rust", "https://example.be", future, future, "Bruxelles", "BE", address="12 Rue de la Loi", postal_code="1000"
+            )
+            coords_be, prec_be = geocoder.locate(client, be_ev)
+            self.assertEqual(prec_be, "address")
+            self.assertEqual(coords_be, (50.8467, 4.3525))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import math
 import os
 import re
 import sqlite3
@@ -37,9 +38,10 @@ COUNTRIES = {
         "Dijon|Metz|Nancy|Pau|Poitiers|Angers|Orléans|Annecy|Avignon|Reims|Limoges|Niort|"
         "La Rochelle|Vannes|Lorient|Quimper|Saint-Étienne|Chambéry|Valence|Besançon|Mulhouse|"
         "Amiens|Le Mans|Le Havre|Nîmes|Perpignan|Toulon|Bayonne|Biarritz|Bidart|Laval|Blois|"
-        "Bourges|Troyes|Arras|Valenciennes|Roubaix|Villeurbanne|Nanterre|Puteaux|Courbevoie|"
-        "Villejuif|Saint-Ouen|Issy-les-Moulineaux|Boulogne-Billancourt|Saint-Denis|Montreuil|"
-        "Levallois-Perret|Massy|Palaiseau|Châtillon|Balma|Échirolles",
+        "Bourges|Troyes|Arras|Valenciennes|Roubaix|Villeneuve-d'Ascq|Marcq-en-Barœul|Villeurbanne|"
+        "Nanterre|Puteaux|Courbevoie|Villejuif|Saint-Ouen|Issy-les-Moulineaux|Boulogne-Billancourt|"
+        "Saint-Denis|Montreuil|Levallois-Perret|Massy|Palaiseau|Châtillon|Balma|Labège|Blagnac|"
+        "Mérignac|Pessac|Talence|Échirolles|Meylan|Saint-Herblain|Rezé|Cesson-Sévigné",
     ),
     "GP": ("Guadeloupe", "Pointe-à-Pitre|Baie-Mahault|Les Abymes|Basse-Terre"),
     "MQ": ("Martinique", "Fort-de-France|Le Lamentin|Schoelcher"),
@@ -132,6 +134,22 @@ METRO_AREAS = {
 
 CITY_PATTERN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r")(?!\w)")
 POSTAL_CITY_PATTERN = re.compile(r"\b\d{5}\s+(" + "|".join(map(re.escape, sorted(CITIES, key=len, reverse=True))) + r")(?!\w)")
+ALL_CITY_FORMS = sorted({*CITIES.keys(), *(city.lower() for city, _ in CITIES.values())}, key=len, reverse=True)
+STREET_POSTAL_RE = re.compile(
+    r"\b(\d{1,4}(?:\s*(?:bis|ter))?[\s,]+(?:rue|avenue|av\.|boulevard|bd\.|place|all[eé]e|quai|cours|"
+    r"esplanade|parvis|chemin|route|passage|voie|mail|impasse)\s+[^\n,;|<>]{2,60}?)[,\s—–-]+"
+    r"((?:0[1-9]|[1-8]\d|9[0-5]|97[1-6])\d{3})\s+("
+    + "|".join(map(re.escape, ALL_CITY_FORMS))
+    + r")(?!\w)",
+    re.I,
+)
+POSTAL_EXTRACT_RE = re.compile(
+    r"\b((?:0[1-9]|[1-8]\d|9[0-5]|97[1-6]|98[6-8])\d{3}|[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d|\d{4})\b"
+)
+LEGAL_NOISE_RE = re.compile(
+    r"\b(?:si[eè]ge\s+social|siret|siren|mentions?\s+l[eé]gales?|h[eé]berg\w+|association\s+loi)\b",
+    re.I,
+)
 COUNTRY_CODES = {norm(name): code for code, (name, _) in COUNTRIES.items()}
 COUNTRY_CODES.update({norm(code): code for code in COUNTRIES})
 COUNTRY_CODES.update({
@@ -144,6 +162,10 @@ TLD_COUNTRIES = {
     "be": "BE", "ch": "CH", "lu": "LU", "ca": "CA", "sn": "SN", "ci": "CI", "ma": "MA", "tn": "TN", "cm": "CM", "mg": "MG",
 }
 ONLINE = {"online", "en ligne", "virtual", "remote", "distanciel"}
+VENUE_IGNORE = ONLINE | {
+    "tba", "tbd", "a definir", "a venir", "a confirmer",
+    "lieu a confirmer", "lieu a definir", "lieu non communique", "online event",
+}
 ONLINE_TITLE = re.compile(r"(?:\[\s*(?:visio|en ligne|online|distanciel|remote|webinaire|webinar)\s*\]|\b(?:en ligne|en visio|visio|webinaire)\b)", re.I)
 NON_EVENT_RE = re.compile(r"\b(?:adh[eé]sion\w*|cotisation\w*|boutique)\b", re.I)
 MAX_EVENT_DAYS = 14
@@ -200,6 +222,10 @@ class Event:
     cfp_end: str | None = None
     coords: tuple[float, float] | None = None
     topics: list[str] = field(default_factory=list)
+    venue: str = ""
+    address: str = ""
+    postal_code: str = ""
+    precision: str = ""
 
 
 def string(value):
@@ -374,6 +400,138 @@ def in_scope(city, code, text, online=False, language=""):
     return code in COUNTRIES and (code not in {"BE", "CH", "CA"} or CITIES.get(norm(city), ("", ""))[1] == code or french(text, language))
 
 
+def _valid_coords(lat, lon):
+    try:
+        lat_f, lon_f = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(lat_f) and math.isfinite(lon_f)):
+        return None
+    if not (-90 <= lat_f <= 90 and -180 <= lon_f <= 180):
+        return None
+    if abs(lat_f) < 1e-4 and abs(lon_f) < 1e-4:
+        return None
+    return lat_f, lon_f
+
+
+def _clean_venue(venue, city=""):
+    cleaned = re.sub(r"\s+", " ", string(venue)).strip(" ,;-–—|")
+    if not cleaned:
+        return ""
+    v_norm = norm(cleaned)
+    if v_norm in VENUE_IGNORE or v_norm in COUNTRY_CODES:
+        return ""
+    city_norm = norm(city)
+    canonical_norm = norm(CITIES.get(city_norm, (city, ""))[0]) if city_norm else ""
+    city_norms = {c for c in (city_norm, canonical_norm) if c}
+    for alias, (canonical, _) in CITY_ALIASES.items():
+        if norm(canonical) in city_norms:
+            city_norms.add(alias)
+    if v_norm in city_norms:
+        return ""
+    raw_parts = [p.strip() for p in cleaned.split(",") if p.strip()]
+    while len(raw_parts) > 1 and (norm(raw_parts[-1]) in COUNTRY_CODES or norm(raw_parts[-1]) in city_norms):
+        raw_parts.pop()
+    cleaned = ", ".join(raw_parts).strip(" ,;-–—|")
+    if not cleaned or norm(cleaned) in city_norms or norm(cleaned) in COUNTRY_CODES or len(cleaned) < 2:
+        return ""
+    return cleaned
+
+
+STREET_SEGMENT_RE = re.compile(
+    r"^(?:\d{1,5}\s*(?:bis|ter|[a-z])?\b\s*(?:rue|avenue|av\.?|boulevard|bd\.?|place|all[eé]e|quai|cours|"
+    r"esplanade|parvis|chemin|route|passage|voie|mail|impasse|street|st\.?|road|rd\.?|blvd\.?)\b|"
+    r"(?:rue|avenue|av\.?|boulevard|bd\.?|place|all[eé]e|quai|cours|esplanade|parvis|chemin|route|passage|voie|mail|impasse)\s+\S+)",
+    re.I,
+)
+FLOOR_NOISE_RE = re.compile(r"^(?:suite|bureau|apt|étage|etage|niveau|b[aâ]timent|bat\.?|acc[eè]s)\b", re.I)
+
+
+def _clean_street(street, city="", postal_code="", venue=""):
+    raw = re.sub(r"\s+", " ", string(street)).strip(" ,;-–—|")
+    postal = re.sub(r"\s+", " ", string(postal_code)).strip()
+    if not raw or norm(raw) in VENUE_IGNORE:
+        return "", postal
+    raw = re.sub(r"\bRte\b\.?", "Route", raw, flags=re.I)
+    raw = re.sub(r"\bBoul\.(?=\s|$)", "Boulevard", raw, flags=re.I)
+    if not postal:
+        if m := POSTAL_EXTRACT_RE.search(raw):
+            postal = m.group(1).upper()
+    city_norm = norm(city)
+    canonical_norm = norm(CITIES.get(city_norm, (city, ""))[0]) if city_norm else ""
+    metro_norm = metro_city(city) if city else ""
+    city_tokens = {c for c in (city_norm, canonical_norm, metro_norm) if c}
+
+    def _is_redundant_tail(seg):
+        s = norm(seg)
+        if not s or (len(s) == 2 and s.isalpha()) or s in COUNTRY_CODES or s in city_tokens or s in {"quebec", "qc", "ile-de-france", "idf"}:
+            return True
+        if postal and s == norm(postal):
+            return True
+        if re.fullmatch(r"(?:qc\s+)?[a-z]\d[a-z]\s?\d[a-z]\d", s) or FLOOR_NOISE_RE.search(s):
+            return True
+        for ct in city_tokens:
+            if re.fullmatch(rf"(?:[a-z]{{1,2}}-)?(?:\d{{4,5}}|[a-z]\d[a-z]\s?\d[a-z]\d)\s+{re.escape(ct)}(?:\s+cedex(?:\s*\d+)?)?", s):
+                return True
+        return False
+
+    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    while len(parts) > 1 and _is_redundant_tail(parts[-1]):
+        parts.pop()
+    if venue and len(parts) > 1 and norm(parts[0]) == norm(venue):
+        parts.pop(0)
+    cleaned = ", ".join(parts).strip(" ,;-–—|")
+    for ct in sorted(city_tokens, key=len, reverse=True):
+        cleaned = re.sub(
+            rf"[\s,;-]+(?:[A-Za-z]{{1,2}}-)?\d{{4,5}}\s+{re.escape(ct)}(?:\s+cedex(?:\s*\d+)?)?$",
+            "",
+            cleaned,
+            flags=re.I,
+        ).strip(" ,;-–—|")
+    subparts = [p.strip(" ,;:") for p in re.split(r"\s*(?:,|\s[-–—]\s)\s*", cleaned) if p.strip(" ,;:")]
+    if len(subparts) > 1 and not STREET_SEGMENT_RE.search(subparts[0]):
+        for sub in subparts[1:]:
+            if STREET_SEGMENT_RE.search(sub):
+                cleaned = sub
+                break
+    elif len(subparts) > 1 and STREET_SEGMENT_RE.search(subparts[0]) and FLOOR_NOISE_RE.search(subparts[1]):
+        cleaned = subparts[0]
+    c_norm = norm(cleaned)
+    if (
+        len(cleaned) < 3
+        or _is_redundant_tail(cleaned)
+        or c_norm.isdigit()
+        or re.fullmatch(r"\d{4,5}\s+cedex(?:\s*\d+)?", c_norm)
+    ):
+        return "", postal
+    return cleaned, postal
+
+
+def _normalize_location(event):
+    if event.online:
+        event.venue = event.address = event.postal_code = event.precision = ""
+        event.coords = None
+        return event
+    event.venue = _clean_venue(event.venue, event.city)
+    event.address, event.postal_code = _clean_street(event.address, event.city, event.postal_code, event.venue)
+    if event.venue and event.address and norm(event.venue) == norm(event.address):
+        event.venue = ""
+    if metro_city(event.city, event.code) == "paris":
+        hay = f"{norm(event.venue)} {norm(event.address)}"
+        if re.search(r"\bcnit\b", hay) or "2 place de la defense" in hay:
+            if not event.venue:
+                event.venue = "CNIT Forest"
+            if not event.address:
+                event.address = "2 Place de la Défense"
+            if not event.postal_code or event.postal_code.startswith("920"):
+                event.postal_code = "92800"
+            if norm(event.city) in {"paris", "la defense", "paris la defense", ""}:
+                event.city, event.code = "Puteaux", "FR"
+    if event.coords and not event.precision:
+        event.precision = "exact"
+    return event
+
+
 def parse_schema(node, base, source, city="", code="", *, tech_and_french=False, require_tech=False, multilingual_french=False):
     title = string(node.get("name"))
     description = string(node.get("description"))
@@ -390,9 +548,25 @@ def parse_schema(node, base, source, city="", code="", *, tech_and_french=False,
     online = (explicit_online or "OnlineEventAttendanceMode" in mode or (
         not physical and any(isinstance(p, dict) and "VirtualLocation" in types(p) for p in places)
     )) and "MixedEventAttendanceMode" not in mode
+    raw_venue = next((string(p.get("name")) for p in physical if string(p.get("name"))), "")
     address = next((p["address"] for p in physical if isinstance(p.get("address"), dict)), {})
+    address_str = next((string(p["address"]) for p in physical if isinstance(p.get("address"), str) and string(p["address"])), "")
     postal_code = string(address.get("postalCode"))
-    raw_locality = string(address.get("addressLocality")) or city
+    raw_street = string(address.get("streetAddress")) or address_str
+    raw_locality = string(address.get("addressLocality"))
+    if re.fullmatch(r"\d{5}", raw_locality):
+        postal_code = postal_code or raw_locality
+        raw_locality = (
+            "Paris" if raw_locality.startswith("75")
+            else "Lyon" if raw_locality.startswith("6900")
+            else "Marseille" if raw_locality.startswith("130")
+            else ""
+        )
+    if not raw_locality and address_str:
+        pm = POSTAL_CITY_PATTERN.search(norm(address_str)) or CITY_PATTERN.search(norm(address_str))
+        if pm:
+            raw_locality = CITIES[pm.group(1 if pm.re is POSTAL_CITY_PATTERN else 0)][0]
+    raw_locality = raw_locality or city
     country = address.get("addressCountry")
     if isinstance(country, dict):
         country = country.get("identifier") or country.get("name")
@@ -422,14 +596,34 @@ def parse_schema(node, base, source, city="", code="", *, tech_and_french=False,
         return None
     if source != AFUP and not in_scope(city, code, text, online, "" if online and source == "meetup" else language):
         return None
-    return Event(
+    raw_coords = None
+    if not online:
+        for p in physical:
+            geo = p.get("geo")
+            if isinstance(geo, dict):
+                raw_coords = _valid_coords(geo.get("latitude", geo.get("lat")), geo.get("longitude", geo.get("lon", geo.get("lng"))))
+                if raw_coords:
+                    break
+            raw_coords = _valid_coords(p.get("latitude"), p.get("longitude"))
+            if raw_coords:
+                break
+    cleaned_venue = _clean_venue(raw_venue, city)
+    cleaned_street, cleaned_postal = _clean_street(raw_street, city, postal_code, cleaned_venue)
+    coords = raw_coords if (raw_coords and (cleaned_venue or cleaned_street)) else None
+    event = Event(
         title, url, start, end,
         "En ligne" if online else city,
         "" if online else code,
         online,
         [source],
+        coords=coords,
         topics=infer_topics(text),
+        venue=cleaned_venue,
+        address=cleaned_street,
+        postal_code=cleaned_postal,
+        precision="exact" if coords else "",
     )
+    return _normalize_location(event)
 
 
 def get(client, url, **kwargs):
@@ -578,11 +772,30 @@ def _luma_next_events(soup, base, source, city="", code="", *, tech_and_french=F
         for node in nodes(payload):
             if not (isinstance(node, dict) and node.get("name") and node.get("start_at")):
                 continue
+            if city and norm(string(node.get("name"))) == norm(city):
+                continue
             event_url = url_for(node.get("url"), "https://luma.com/") if node.get("url") else base
             if event_url in seen:
                 continue
             seen.add(event_url)
-            address = node.get("geo_address_json") or {}
+            geo_info = node.get("geo_address_info") or node.get("geo_address_json") or {}
+            visibility = string(node.get("geo_address_visibility")).lower()
+            is_public_loc = visibility in {"", "public"} and (
+                not isinstance(geo_info, dict) or geo_info.get("mode") not in {"obfuscated", "hidden"}
+            )
+            loc_payload = {}
+            if isinstance(geo_info, dict):
+                loc_payload["address"] = {
+                    "addressLocality": geo_info.get("city"),
+                    "addressCountry": geo_info.get("country_code") or geo_info.get("country"),
+                    "streetAddress": (geo_info.get("address") or geo_info.get("full_address")) if is_public_loc else "",
+                }
+                if is_public_loc and string(geo_info.get("description")):
+                    loc_payload["name"] = string(geo_info.get("description"))
+            if is_public_loc:
+                coord = node.get("coordinate") or (geo_info.get("place_coordinate") if isinstance(geo_info, dict) else None)
+                if isinstance(coord, dict):
+                    loc_payload["geo"] = {"latitude": coord.get("latitude"), "longitude": coord.get("longitude")}
             event = parse_schema({
                 "name": node["name"],
                 "description": node.get("description") or node.get("description_md") or node.get("description_text"),
@@ -591,7 +804,7 @@ def _luma_next_events(soup, base, source, city="", code="", *, tech_and_french=F
                 "url": event_url,
                 "inLanguage": node.get("language"),
                 "eventAttendanceMode": "OnlineEventAttendanceMode" if node.get("location_type") == "online" else "",
-                "location": {"address": {"addressLocality": address.get("city"), "addressCountry": address.get("country")}} if isinstance(address, dict) else {},
+                "location": loc_payload,
             }, base, source, city, code, tech_and_french=tech_and_french)
             if event:
                 yield event
@@ -758,7 +971,11 @@ def alafrench(client):
         is_flagship = bool(ALAFRENCH_RE.search(norm(detail_title))) and "conf" in norm(detail_title)
         primary_url = home_url if is_flagship else detail_url
         extras = [detail_url] if is_flagship and detail_url != home_url else ([home_url] if home_url != detail_url else [])
-        upcoming.append(Event(
+        street_match = STREET_POSTAL_RE.search(detail_text)
+        venue = "CNIT Forest" if re.search(r"\bcnit\b", norm(detail_text)) else ""
+        address = street_match.group(1) if street_match else ""
+        postal_code = street_match.group(2) if street_match else ""
+        upcoming.append(_normalize_location(Event(
             home_title if is_flagship else detail_title,
             primary_url,
             start,
@@ -769,7 +986,10 @@ def alafrench(client):
             [ALAFRENCH],
             extras,
             topics=infer_topics(f"{home_title} {home_text}"),
-        ))
+            venue=venue,
+            address=address,
+            postal_code=postal_code,
+        )))
 
     if not upcoming:
         start, end = parse_human_dates(home_text)
@@ -870,13 +1090,11 @@ def agendadulibre(client):
         primary_url = ext_url or adl_link
         extras = [adl_link] if ext_url and ext_url != adl_link else []
         lat, lon = item.get("latitude"), item.get("longitude")
-        coords = None
-        if not online and isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and -90 <= lat <= 90 and -180 <= lon <= 180:
-            coords = (float(lat), float(lon))
+        coords = _valid_coords(lat, lon) if not online else None
         topics = infer_topics(full_text)
         if "oss" not in topics:
             topics = (["oss", *topics])[:3]
-        yield Event(
+        yield _normalize_location(Event(
             title, primary_url, start, end,
             "En ligne" if online else city,
             "" if online else code,
@@ -885,7 +1103,10 @@ def agendadulibre(client):
             extras,
             coords=coords,
             topics=topics,
-        )
+            venue=string(item.get("place_name")),
+            address=string(item.get("address")),
+            precision="exact" if coords else "",
+        ))
 
 
 def fost(client):
@@ -917,10 +1138,16 @@ def fost(client):
         if name:
             cards.append((name, tagline.strip(), href))
 
+    page_text = _visible_text(soup)
+    default_cnit = bool(re.search(r"\bcnit\b", norm(page_text)))
+
     def resolve_card(card):
         name, tagline, href = card
         start, end = default_start, default_end
         city, code = "Puteaux", "FR"
+        venue = "CNIT Forest" if default_cnit else ""
+        address = "2 Place de la Défense" if default_cnit else ""
+        postal_code = "92800" if default_cnit else ""
         if "portal.joinfost.io/event/" in href:
             detail = get(client, href, timeout=8)
             if detail is not None:
@@ -932,12 +1159,20 @@ def fost(client):
                 pmatch = POSTAL_CITY_PATTERN.search(norm(dtext))
                 if pmatch:
                     city, code = CITIES[pmatch.group(1)]
+                if re.search(r"\bcnit\b", norm(dtext)):
+                    venue, address, postal_code = "CNIT Forest", "2 Place de la Défense", "92800"
+                elif smatch := STREET_POSTAL_RE.search(dtext):
+                    venue = ""
+                    address, postal_code = smatch.group(1), smatch.group(2)
         if end < TODAY:
             return None
-        return Event(
+        return _normalize_location(Event(
             name, href, start, end, city, code, False, ["fost"],
             topics=infer_topics(f"{name} {tagline}") or ["dev"],
-        )
+            venue=venue,
+            address=address,
+            postal_code=postal_code,
+        ))
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         for event in pool.map(resolve_card, cards):
@@ -1169,6 +1404,44 @@ def _titles_match(a, b, same_place, same_url):
     return False
 
 
+def _location_rank(event):
+    if event.coords:
+        return 3
+    if event.address:
+        return 2
+    if event.city:
+        return 1
+    return 0
+
+
+def _merge_location(target, donor):
+    if target.online or donor.online:
+        return
+    donor_rank = _location_rank(donor)
+    target_rank = _location_rank(target)
+    if donor_rank > target_rank:
+        if donor.city:
+            target.city, target.code = donor.city, donor.code
+        if donor.coords:
+            target.coords = donor.coords
+            target.precision = donor.precision or "exact"
+        if donor.address:
+            target.address = donor.address
+            target.postal_code = donor.postal_code or target.postal_code
+        if donor.venue:
+            target.venue = donor.venue
+    else:
+        if not target.city and donor.city:
+            target.city, target.code = donor.city, donor.code
+        if not target.venue and donor.venue:
+            target.venue = donor.venue
+        if not target.address and donor.address:
+            target.address = donor.address
+        if not target.postal_code and donor.postal_code:
+            target.postal_code = donor.postal_code
+    _normalize_location(target)
+
+
 def _merge_event(existing, incoming):
     existing.sources = sorted(set(existing.sources + incoming.sources))
     all_urls = [existing.url, *existing.extra_urls, incoming.url, *incoming.extra_urls]
@@ -1182,10 +1455,9 @@ def _merge_event(existing, incoming):
         existing.title = incoming.title
     elif "[" not in incoming.title and re.search(r"\b20\d{2}\b", incoming.title) and not re.search(r"\b20\d{2}\b", existing.title):
         existing.title = incoming.title
-    if not existing.city and incoming.city:
+    if not existing.city and incoming.city and existing.online == incoming.online:
         existing.city, existing.code, existing.online = incoming.city, incoming.code, incoming.online
-    if not existing.coords and incoming.coords:
-        existing.coords = incoming.coords
+    _merge_location(existing, incoming)
     if incoming.cfp_url and (not existing.cfp_url or (incoming.cfp_end or "") > (existing.cfp_end or "")):
         existing.cfp_url, existing.cfp_end = incoming.cfp_url, incoming.cfp_end
     if incoming.topics:
@@ -1194,6 +1466,99 @@ def _merge_event(existing, incoming):
     if existing.start and incoming.start:
         existing.start = min(existing.start, incoming.start)
     existing.end = max(filter(None, [existing.end, incoming.end]), default=existing.start)
+
+
+EXCLUDED_ENRICH_HOSTS = {
+    "wiki.openstreetmap.org", "github.com", "gitlab.com",
+    "sessionize.com", "conference-hall.io", "pretalx.com",
+}
+
+
+def _extract_body_street(soup, event):
+    clone = BeautifulSoup(str(soup), "lxml")
+    for hidden in clone.select("footer, nav, [aria-hidden='true'], script, style"):
+        hidden.decompose()
+    body_text = clone.get_text(" ", strip=True)
+    if metro_city(event.city, event.code) == "paris" and re.search(r"\bcnit\b", norm(body_text)):
+        if not event.venue:
+            event.venue = "CNIT Forest"
+        if not event.address:
+            event.address = "2 Place de la Défense"
+        _normalize_location(event)
+        return
+    if event.code and event.code != "FR":
+        return
+    for match in STREET_POSTAL_RE.finditer(body_text):
+        window = body_text[max(0, match.start() - 80):match.end() + 80]
+        if LEGAL_NOISE_RE.search(window):
+            continue
+        street_raw, postal, city_raw = match.groups()
+        matched_city, matched_code = CITIES.get(norm(city_raw), (city_raw, "FR"))
+        if not event.city or metro_city(matched_city, matched_code) == metro_city(event.city, event.code):
+            event.address = street_raw
+            event.postal_code = postal
+            if not event.city:
+                event.city, event.code = matched_city, matched_code
+            _normalize_location(event)
+            return
+
+
+def enrich_locations(client, events):
+    """Enrichit le lieu exact des événements physiques datés dépourvus d'adresse ou de coordonnées."""
+    url_to_events: dict[str, list[Event]] = {}
+    for event in events:
+        if not event.start or event.online or event.coords or event.address:
+            continue
+        picked = []
+        for candidate_url in [event.url, *event.extra_urls]:
+            host = host_of(candidate_url)
+            if not host or any(host == d or host.endswith("." + d) for d in EXCLUDED_ENRICH_HOSTS):
+                continue
+            if dedicated_host(candidate_url) or EVENT_PLATFORM_RE.search(candidate_url):
+                if candidate_url not in picked:
+                    picked.append(candidate_url)
+            if len(picked) >= 2:
+                break
+        for candidate_url in picked:
+            url_to_events.setdefault(candidate_url, []).append(event)
+
+    if not url_to_events:
+        return
+
+    def fetch_page(target_url):
+        resp = get(client, target_url, timeout=8)
+        return target_url, resp
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for target_url, resp in pool.map(fetch_page, sorted(url_to_events)):
+            if resp is None:
+                continue
+            soup = BeautifulSoup(resp.content, "lxml")
+            page_url = str(resp.url)
+            ld_nodes = list(schema_events(soup))
+            is_luma = host_of(page_url) in {"luma.com", "lu.ma"}
+            for ev in url_to_events[target_url]:
+                if ev.coords or ev.address:
+                    continue
+                for node in ld_nodes:
+                    cand = parse_schema(node, page_url, AFUP, ev.city, ev.code)
+                    if (
+                        cand
+                        and not cand.online
+                        and _dates_compatible(ev, cand, same_url=True)
+                        and (not ev.city or not cand.city or metro_city(ev.city, ev.code) == metro_city(cand.city, cand.code))
+                    ):
+                        _merge_location(ev, cand)
+                        if ev.coords or ev.address:
+                            break
+                if not (ev.coords or ev.address) and is_luma:
+                    for cand in _luma_next_events(soup, page_url, AFUP, ev.city, ev.code):
+                        if not cand.online and _dates_compatible(ev, cand, same_url=True):
+                            _merge_location(ev, cand)
+                            if ev.coords or ev.address:
+                                break
+                if not (ev.coords or ev.address):
+                    _extract_body_street(soup, ev)
 
 
 def deduplicate(events):
@@ -1225,11 +1590,114 @@ def deduplicate(events):
 
 
 class Geocoder:
+    BAN_CODES = {"FR", "GP", "MQ", "GF", "RE", "YT"}
+    IDF_DEPTS = {"77", "78", "91", "92", "93", "94", "95"}
+
     def __init__(self, connection):
         self.connection = connection
         connection.execute("CREATE TABLE IF NOT EXISTS geocache (query TEXT PRIMARY KEY, lat REAL, lon REAL)")
         self.last_request = None
         self.unresolved = set()
+
+    def _wait_nominatim(self):
+        if self.last_request is not None:
+            time.sleep(max(0, 15.1 - (time.monotonic() - self.last_request)))
+        self.last_request = time.monotonic()
+
+    def _ban_address(self, client, query, expected_city, expected_code, expected_postal=""):
+        response = get(
+            client,
+            "https://data.geopf.fr/geocodage/search/",
+            params={"q": query, "index": "address", "limit": 1},
+        )
+        if response is None:
+            return None, False
+        try:
+            feature = next(iter(response.json().get("features") or ()), None)
+            if not feature:
+                return None, True
+            props = feature.get("properties") or {}
+            if props.get("type") not in {"housenumber", "street", "locality"} or float(props.get("score", 0)) < 0.65:
+                return None, True
+            res_city = string(props.get("city"))
+            res_postcode = string(props.get("postcode"))
+            if expected_code != "FR":
+                dept_prefix = {"GP": "971", "MQ": "972", "GF": "973", "RE": "974", "YT": "976"}[expected_code]
+                if not res_postcode.startswith(dept_prefix):
+                    return None, True
+            city_ok = bool(expected_city and metro_city(res_city, expected_code) == metro_city(expected_city, expected_code))
+            idf_suburb_ok = bool(
+                norm(expected_city) == "paris"
+                and len(expected_postal) >= 2
+                and expected_postal[:2] in self.IDF_DEPTS
+                and res_postcode[:2] == expected_postal[:2]
+            )
+            no_city_postal_ok = bool(not expected_city and len(expected_postal) >= 2 and res_postcode[:2] == expected_postal[:2])
+            if not (city_ok or idf_suburb_ok or no_city_postal_ok):
+                return None, True
+            lon, lat = feature["geometry"]["coordinates"]
+            return _valid_coords(lat, lon), True
+        except (ValueError, KeyError, TypeError):
+            logging.warning("Réponse de la BAN illisible pour %s", query)
+            return None, True
+
+    def address_coordinates(self, client, address, postal_code, city, code):
+        if not address or not code:
+            return None
+        canonical_city, _ = CITIES.get(norm(city), (city, code)) if city else ("", code)
+        key = f"addr:{norm(address)}|{norm(postal_code)}|{norm(canonical_city)}|{code}"
+        if key in self.unresolved:
+            return None
+        row = self.connection.execute("SELECT lat, lon FROM geocache WHERE query = ?", (key,)).fetchone()
+        if row is not None:
+            return (float(row[0]), float(row[1])) if row[0] is not None and row[1] is not None else None
+        if client is None:
+            return None
+
+        coords = None
+        api_responded = False
+        if code in self.BAN_CODES:
+            query_city = canonical_city.removesuffix(" de La Réunion")
+            dept_hint = {"GP": "971", "MQ": "972", "GF": "973", "RE": "974", "YT": "976"}.get(code, "")
+            postcode_part = postal_code or dept_hint
+            primary_q = " ".join(part for part in (address, postcode_part, query_city) if part)
+            coords, api_responded = self._ban_address(client, primary_q, canonical_city, code, postal_code)
+            if coords is None and postal_code:
+                if norm(canonical_city) == "paris" and postal_code[:2] in self.IDF_DEPTS:
+                    coords, resp2 = self._ban_address(client, f"{address} {postal_code}", canonical_city, code, postal_code)
+                    api_responded = api_responded or resp2
+                elif query_city:
+                    coords, resp2 = self._ban_address(client, f"{address} {query_city}", canonical_city, code, "")
+                    api_responded = api_responded or resp2
+        else:
+            self._wait_nominatim()
+            endpoint = os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org/search")
+            tail = " ".join(part for part in (postal_code, canonical_city) if part)
+            response = get(
+                client,
+                endpoint,
+                params={"q": ", ".join(filter(None, (address, tail))), "countrycodes": code.lower(), "format": "jsonv2", "limit": 1},
+            )
+            if response is not None:
+                api_responded = True
+                try:
+                    item = next(iter(response.json() or ()), None)
+                    if item and item.get("addresstype") not in {
+                        "city", "town", "village", "municipality", "administrative", "state", "region", "country", "postcode",
+                    }:
+                        coords = _valid_coords(item.get("lat"), item.get("lon"))
+                except (ValueError, KeyError, TypeError):
+                    logging.warning("Réponse Nominatim illisible pour %s", address)
+
+        if coords:
+            with self.connection:
+                self.connection.execute("INSERT OR REPLACE INTO geocache VALUES (?, ?, ?)", (key, *coords))
+            return coords
+        self.unresolved.add(key)
+        if api_responded:
+            with self.connection:
+                self.connection.execute("INSERT OR REPLACE INTO geocache VALUES (?, ?, ?)", (key, None, None))
+        return None
 
     def coordinates(self, client, city, code):
         if not city or not code:
@@ -1241,9 +1709,11 @@ class Geocoder:
         row = self.connection.execute("SELECT lat, lon FROM geocache WHERE query = ?", (key,)).fetchone()
         if row and row[0] is not None:
             return row
+        if client is None:
+            return None
         coords = None
         ban_checked = False
-        if code in {"FR", "GP", "MQ", "GF", "RE", "YT"}:
+        if code in self.BAN_CODES:
             query_city = canonical_city.removesuffix(" de La Réunion")
             params = {"q": query_city, "index": "address", "type": "municipality", "limit": 1}
             if code != "FR":
@@ -1256,13 +1726,11 @@ class Geocoder:
                     feature = next(iter(response.json()["features"]), None)
                     if feature and float(feature["properties"].get("score", 0)) >= .6:
                         lon, lat = feature["geometry"]["coordinates"]
-                        coords = float(lat), float(lon)
+                        coords = _valid_coords(lat, lon)
                 except (ValueError, KeyError, TypeError):
                     logging.warning("Réponse de la BAN illisible pour %s", canonical_city)
         if coords is None and not ban_checked:
-            if self.last_request is not None:
-                time.sleep(max(0, 15.1 - (time.monotonic() - self.last_request)))
-            self.last_request = time.monotonic()
+            self._wait_nominatim()
             endpoint = os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org/search")
             query_city = canonical_city.removesuffix(" de La Réunion")
             response = get(client, endpoint, params={"city": query_city, "countrycodes": code.lower(), "format": "jsonv2", "limit": 1})
@@ -1270,21 +1738,35 @@ class Geocoder:
                 try:
                     item = next(iter(response.json()), None)
                     if item:
-                        coords = float(item["lat"]), float(item["lon"])
+                        coords = _valid_coords(item.get("lat"), item.get("lon"))
                 except (ValueError, KeyError, TypeError):
                     logging.warning("Réponse Nominatim illisible pour %s", canonical_city)
-        if coords and -90 <= coords[0] <= 90 and -180 <= coords[1] <= 180:
+        if coords:
             with self.connection:
                 self.connection.execute("INSERT OR REPLACE INTO geocache VALUES (?, ?, ?)", (key, *coords))
             return coords
         self.unresolved.add(key)
         return None
 
+    def locate(self, client, event):
+        if event.online:
+            return None, None
+        if event.coords and (valid := _valid_coords(*event.coords)):
+            return valid, (event.precision or "exact")
+        if event.address and event.code:
+            addr_coords = self.address_coordinates(client, event.address, event.postal_code, event.city, event.code)
+            if addr_coords:
+                return addr_coords, "address"
+        city_coords = self.coordinates(client, event.city, event.code)
+        if city_coords:
+            return city_coords, "city"
+        return None, None
+
 
 def export(client, events, geocoder, output):
     features = []
     for event in events:
-        coords = None if event.online else (event.coords or geocoder.coordinates(client, event.city, event.code))
+        coords, precision = geocoder.locate(client, event)
         geometry = {"type": "Point", "coordinates": [round(coords[1], 5), round(coords[0], 5)]} if coords else None
         display_city = event.city.removesuffix(" de La Réunion") if event.code == "RE" else event.city
         features.append({"type": "Feature", "geometry": geometry, "properties": {
@@ -1295,6 +1777,9 @@ def export(client, events, geocoder, output):
             "end_date": event.end,
             "city": display_city,
             "country": COUNTRIES.get(event.code, ("", ""))[0],
+            "venue": event.venue or None,
+            "address": event.address or None,
+            "location_precision": precision,
             "is_online": event.online,
             "is_afup_signatory": AFUP in event.sources,
             "sources": event.sources,
@@ -1320,7 +1805,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s · %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     contact = quote(os.environ.get("GEOCODER_CONTACT", "").strip(), safe=":/@.+-")
-    headers = {"User-Agent": f"CarteEventsTechFrancophones/1.2 ({contact or 'collecteur open source'})",
+    headers = {"User-Agent": f"CarteEventsTechFrancophones/1.3 ({contact or 'collecteur open source'})",
                "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.5"}
     with httpx.Client(headers=headers, timeout=15, follow_redirects=True) as client, closing(sqlite3.connect(ROOT / ".geocache.sqlite")) as db:
         raw_events = []
@@ -1336,6 +1821,7 @@ def main():
         tag_afup_meetups(raw_events)
         tag_alafrench(raw_events)
         events = deduplicate(raw_events)
+        enrich_locations(client, events)
         enrich_cfps(client, events)
         export(client, events, Geocoder(db), OUTPUT)
         logging.info("%s · %s entrées distinctes", OUTPUT, len(events))
